@@ -1,4 +1,5 @@
 @use "src/styles/variables" as *;
+@use "src/styles/shared/surface" as *;
 
 .solutions-section {
 	display: flex;
@@ -40,7 +41,7 @@
 
 	&__subtitle {
 		font-size: $font-body-lg;
-		color: var(--color-subtitleInvert);
+		color: var(--color-subtitle);
 	}
 
 	&__tabs {
@@ -57,38 +58,56 @@
 	}
 
 	&__tab {
-		background: var(--color-acrylic);
-		border: 1px solid transparent;
+		position: relative;
+		background: transparent;
+		border: 1px solid color-mix(in srgb, var(--color-subtitle) 30%, transparent);
 		border-radius: 999px;
-		padding: 1rem 2rem;
+		padding: 1.1rem 2.2rem;
 		font-family: inherit;
 		font-size: $font-body-md;
 		font-weight: 500;
-		color: var(--color-secondary);
+		color: var(--color-subtitle);
 		cursor: pointer;
-		transition: background 0.2s ease, border-color 0.2s ease;
+		transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 
-		&.is-active,
 		&:hover {
-			border-color: var(--color-secondary);
-			background: var(--color-acrylicInvert);
+			color: var(--color-secondary);
+			border-color: color-mix(in srgb, var(--color-subtitle) 65%, transparent);
+		}
+
+		&.is-active {
+			color: #ffffff;
+			background: $brand-blue;
+			border-color: $brand-blue;
+			box-shadow: 0 0.8rem 3rem rgba($brand-blue, 0.45);
 		}
 	}
 
 	&__panel {
 		display: none;
 		width: 100%;
-		background: var(--color-acrylic);
-		border-radius: 2rem;
-		box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.08);
+		@include surface(2.4rem);
+		overflow: hidden;
+		isolation: isolate;
 		padding: 3rem 2rem;
-		gap: 3rem;
+		gap: 4rem;
 		align-items: center;
+
+		&::before {
+			content: '';
+			position: absolute;
+			right: -20%;
+			top: -30%;
+			width: 70%;
+			height: 120%;
+			z-index: -1;
+			@include brand-glow;
+		}
 
 		@media (min-width: 768px) {
 			display: grid;
-			grid-template-columns: 1fr 1fr;
-			padding: 4rem;
+			grid-template-columns: 1.1fr 1fr;
+			padding: 5.6rem;
 		}
 
 		&--desktop {
@@ -99,15 +118,17 @@
 	}
 
 	&__tagline {
-		font-size: $font-heading-sm;
-		font-weight: 600;
-		line-height: 1.4;
-		margin-bottom: 1.2rem;
+		font-size: clamp(2.4rem, 3.4vw, 3.6rem);
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		margin-bottom: 1.6rem;
+		@include gradient-text;
 	}
 
 	&__description {
 		font-size: $font-body-lg;
-		color: var(--color-subtitleInvert);
+		color: var(--color-subtitle);
 		line-height: 1.7;
 		margin-bottom: 2rem;
 	}
@@ -124,7 +145,7 @@
 			align-items: flex-start;
 			gap: 1rem;
 			font-size: $font-body-md;
-			color: var(--color-subtitleInvert);
+			color: var(--color-subtitle);
 			line-height: 1.5;
 		}
 	}
@@ -139,11 +160,6 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-
-		svg {
-			width: 100%;
-			max-height: 28rem;
-		}
 
 		&--mobile {
 			margin: 2rem 0;
@@ -162,13 +178,11 @@
 	}
 
 	&__accordion-item {
-		background: var(--color-acrylic);
-		border-radius: 1.6rem;
+		@include surface(1.6rem);
 		overflow: hidden;
-		box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.06);
 
 		&.is-open {
-			box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.1);
+			border-color: color-mix(in srgb, var(--color-subtitle) 65%, transparent);
 		}
 	}
 

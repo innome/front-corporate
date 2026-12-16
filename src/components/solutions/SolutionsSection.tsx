@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import { Screen } from '@assets/screen';
-import { Gears } from '@assets/gears';
-import { useThemeColors } from '@hooks/useThemeColors';
+import { SolutionVisual, type SolutionVisualVariant } from './SolutionVisual';
 import { useScrollAnimation } from '@hooks/useScrollAnimationOptions';
 import { ROUTES } from '@components/navbar/nav-data';
 import '@styles/solutions/solutions-section.scss';
@@ -12,13 +10,12 @@ interface SolutionBenefit {
 }
 
 interface SolutionTab {
-	id: string;
+	id: SolutionVisualVariant;
 	slug: string;
 	label: string;
 	tagline: string;
 	description: string;
 	benefits: SolutionBenefit[];
-	Illustration: typeof Screen;
 }
 
 const solutionTabs: SolutionTab[] = [
@@ -35,7 +32,6 @@ const solutionTabs: SolutionTab[] = [
 			{ text: 'Tu equipo trabaja con herramientas que entiende' },
 			{ text: 'Integración con lo que ya usas hoy' },
 		],
-		Illustration: Screen,
 	},
 	{
 		id: 'tercerizacion',
@@ -50,7 +46,6 @@ const solutionTabs: SolutionTab[] = [
 			{ text: 'Aceleras proyectos sin contratar' },
 			{ text: 'Transferimos conocimiento a tu equipo' },
 		],
-		Illustration: Gears,
 	},
 	{
 		id: 'automatizacion',
@@ -65,7 +60,6 @@ const solutionTabs: SolutionTab[] = [
 			{ text: 'Reportes listos sin esperar al fin de mes' },
 			{ text: 'Retorno de inversión visible en semanas, no en años' },
 		],
-		Illustration: Gears,
 	},
 ];
 
@@ -83,7 +77,6 @@ interface SolutionsSectionProps {
 export const SolutionsSection = ({ showHeader = true }: SolutionsSectionProps) => {
 	const [activeTabId, setActiveTabId] = useState(solutionTabs[0].id);
 	const [mobileOpenId, setMobileOpenId] = useState<string | null>(solutionTabs[0].id);
-	const theme = useThemeColors();
 	const activeTab = solutionTabs.find((tab) => tab.id === activeTabId) ?? solutionTabs[0];
 
 	const sectionRef = useScrollAnimation({
@@ -108,7 +101,6 @@ export const SolutionsSection = ({ showHeader = true }: SolutionsSectionProps) =
 		setActiveTabId(tabId);
 	};
 
-	const Illustration = activeTab.Illustration;
 
 	return (
 		<section id="soluciones" className={`solutions-section ${showHeader ? '' : 'solutions-section--embedded'}`} ref={sectionRef}>
@@ -166,13 +158,12 @@ export const SolutionsSection = ({ showHeader = true }: SolutionsSectionProps) =
 					</div>
 				</div>
 				<div className="solutions-section__illustration">
-					<Illustration colorPrimary={theme.primary} />
+					<SolutionVisual key={activeTab.id} variant={activeTab.id} />
 				</div>
 			</div>
 
 			<div className="solutions-section__accordion">
 				{solutionTabs.map((tab) => {
-					const TabIllustration = tab.Illustration;
 					const isOpen = mobileOpenId === tab.id;
 
 					return (
@@ -198,7 +189,7 @@ export const SolutionsSection = ({ showHeader = true }: SolutionsSectionProps) =
 										))}
 									</ul>
 									<div className="solutions-section__illustration solutions-section__illustration--mobile">
-										<TabIllustration colorPrimary={theme.primary} />
+										<SolutionVisual variant={tab.id} />
 									</div>
 									<div className="solutions-section__actions">
 										<a href={`${ROUTES.soluciones}/${tab.slug}`} className="nival-cta nival-cta--secondary">

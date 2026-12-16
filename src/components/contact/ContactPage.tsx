@@ -6,7 +6,7 @@ import InfoData from '@database/info';
 import '@styles/contact/contact-form.scss';
 
 export const ContactPage = () => {
-	const { email } = InfoData.contactRed;
+	const { email, linkedin } = InfoData.contactRed;
 
 	return (
 		<main className="contact-page">
@@ -28,6 +28,15 @@ export const ContactPage = () => {
 						<p>
 							¿Prefieres escribirnos tú?{' '}
 							<a href={`mailto:${email}`}>{email}</a>
+						</p>
+					</div>
+					<div className="contact-page__info-card">
+						<h3>LinkedIn</h3>
+						<p>
+							Sigue nuestros proyectos y novedades en{' '}
+							<a href={linkedin} target="_blank" rel="noopener noreferrer">
+								LinkedIn ↗
+							</a>
 						</p>
 					</div>
 					<div className="contact-page__info-card">

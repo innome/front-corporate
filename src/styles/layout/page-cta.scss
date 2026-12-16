@@ -1,0 +1,74 @@
+@use "src/styles/variables" as *;
+@use "src/styles/shared/surface" as *;
+
+.page-cta {
+	padding: 4rem 2rem 10rem;
+
+	.page-cta-fade {
+		opacity: 0;
+	}
+
+	&__inner {
+		@include surface(3.2rem);
+		overflow: hidden;
+		isolation: isolate;
+		max-width: 112rem;
+		margin: 0 auto;
+		padding: 7.2rem 2.4rem;
+		text-align: center;
+
+		h2 {
+			font-size: clamp(3rem, 5vw, 5.2rem);
+			font-weight: 700;
+			line-height: 1.05;
+			letter-spacing: -0.03em;
+			margin-bottom: 1.6rem;
+			@include gradient-text;
+		}
+
+		p {
+			font-size: $font-body-lg;
+			line-height: 1.6;
+			color: var(--color-subtitle);
+			max-width: 52ch;
+			margin: 0 auto 3.2rem;
+		}
+	}
+
+	&__glow {
+		position: absolute;
+		left: 50%;
+		bottom: -40rem;
+		width: 90rem;
+		height: 60rem;
+		transform: translateX(-50%);
+		z-index: -1;
+		@include brand-glow;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.6rem 2.8rem;
+		align-items: center;
+		justify-content: center;
+	}
+
+	&__button {
+		padding: 1.5rem 3rem;
+		box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 1rem 4rem rgba($brand-blue, 0.45);
+	}
+
+	&__link {
+		font-size: $font-body-md;
+		font-weight: 600;
+		color: var(--color-secondary);
+		text-decoration: underline;
+		text-underline-offset: 0.5rem;
+		text-decoration-color: var(--color-subtitle);
+
+		&:hover {
+			text-decoration-color: var(--color-secondary);
+		}
+	}
+}

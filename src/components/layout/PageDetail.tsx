@@ -1,4 +1,5 @@
 import type { PageContent } from '@data/pages-content';
+import { PageCta } from '@components/layout/PageCta';
 import { PageHero } from '@components/layout/PageHero';
 import { Footer } from '@components/Footer';
 import { useScrollAnimation } from '@hooks/useScrollAnimationOptions';
@@ -63,7 +64,8 @@ export const PageDetail = ({ content, backHref, backLabel }: PageDetailProps) =>
 				</div>
 			</section>
 
-			<Footer />
+			<PageCta />
+			<Footer showIntro={false} />
 		</main>
 	);
 };

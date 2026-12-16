@@ -4,6 +4,8 @@ export interface NavLinkItem {
 	label: string;
 	href: string;
 	description?: string;
+	/** Etiqueta corta que destaca el enlace en el menú, por ejemplo "Estrella". */
+	badge?: string;
 }
 
 export interface NavTabGroup {
@@ -22,6 +24,8 @@ export const ROUTES = {
 	proceso: '/proceso',
 	contacto: '/contacto',
 } as const;
+
+export const PUNCH_URL = 'https://punchbooking.com/';
 
 export const solucionesTabs: NavTabGroup[] = [
 	{
@@ -62,7 +66,7 @@ export const capacidadesItems: NavLinkItem[] = [
 ];
 
 export const productosItems: NavLinkItem[] = [
-	{ label: 'Punch Booking', href: `${ROUTES.productos}#punch-booking`, description: 'Reservas para dojos, gyms y clases.' },
+	{ label: 'Punch Booking', href: `${ROUTES.productos}#punch-booking`, description: 'Reservas para dojos, gyms y clases.', badge: 'Estrella' },
 	{ label: 'Toth Admin', href: `${ROUTES.productos}#toth-admin`, description: 'Inventario y pedidos a proveedores.' },
 	{ label: 'Fang', href: `${ROUTES.productos}#fang`, description: 'Gestión de citas para profesionales.' },
 	{ label: 'Turpial', href: `${ROUTES.productos}#turpial`, description: 'Gestión de proveedores a escala.' },

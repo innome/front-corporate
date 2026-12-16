@@ -133,7 +133,7 @@
 
 			a {
 				font-size: $font-body-sm;
-				color: var(--color-subtitleInvert);
+				color: var(--color-subtitle);
 				transition: color 0.2s ease;
 
 				&:hover {
@@ -155,4 +155,9 @@
 		display: flex;
 		justify-content: center;
 	}
+}
+.footer-nav__social {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.8rem;
 }

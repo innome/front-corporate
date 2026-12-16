@@ -20,7 +20,7 @@
 
     .subtitle-ourServices {
         font-size: $font-heading-md;
-        color: var(--color-subtitleInvert);
+        color: var(--color-subtitle);
         text-align: center;
         max-width: 60ch;
         margin-bottom: 6rem;
@@ -100,7 +100,7 @@
 
                 p {
                     font-size: $font-body-lg;
-                    color: var(--color-subtitleInvert);
+                    color: var(--color-subtitle);
                     line-height: 1.8;
                     max-width: 60ch;
                     margin: 0 auto;

@@ -3,38 +3,41 @@ name: Auto Backport PR to Main
 on:
   push:
     branches:
-      - develop  
+      - develop
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: backport-develop-to-main
+  cancel-in-progress: false
 
 jobs:
   backport:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 0  
-
-      - name: Set up Git
+      # Abre (o reutiliza) un PR directo de develop hacia main.
+      # No usa una rama intermedia, así que no hay ramas viejas que choquen.
+      - name: Open PR develop -> main if none is open
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
+          existing=$(gh pr list --repo "$REPO" --base main --head develop --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            echo "Ya existe el PR #$existing de develop a main; se actualiza solo con cada push a develop."
+            exit 0
+          fi
 
-      - name: Fetch all branches
-        run: git fetch origin
+          ahead=$(gh api "repos/$REPO/compare/main...develop" --jq '.ahead_by')
+          if [ "$ahead" = "0" ]; then
+            echo "develop no tiene cambios nuevos respecto a main; no se crea PR."
+            exit 0
+          fi
 
-      - name: Checkout develop
-        run: git checkout develop
-
-      - name: Create backport branch
-        run: |
-          git checkout -b backport-branch
-          git push origin backport-branch  # Empuja la rama backport-branch al remoto
-
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v4
-        with:
-          title: "Auto Backport: Merge develop into main"
-          body: "Este PR fue creado automáticamente para hacer backport de los cambios de la rama develop hacia main."
-          base: main
-          branch: backport-branch  
-          draft: true 
+          gh pr create --repo "$REPO" \
+            --base main \
+            --head develop \
+            --title "Auto Backport: Merge develop into main" \
+            --body "Este PR fue creado automáticamente para llevar los cambios de la rama develop hacia main."
