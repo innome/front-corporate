@@ -1,5 +1,6 @@
 import type { PageContent } from '@data/pages-content';
 import { PageCta } from '@components/layout/PageCta';
+import { LeadMagnetSection } from '@components/marketing/LeadMagnetSection';
 import { PageHero } from '@components/layout/PageHero';
 import { Footer } from '@components/Footer';
 import { useScrollAnimation } from '@hooks/useScrollAnimationOptions';
@@ -64,6 +65,7 @@ export const PageDetail = ({ content, backHref, backLabel }: PageDetailProps) =>
 				</div>
 			</section>
 
+			<LeadMagnetSection />
 			<PageCta />
 			<Footer showIntro={false} />
 		</main>
