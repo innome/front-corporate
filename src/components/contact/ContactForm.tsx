@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import InfoData from '@database/info';
+import { SUBSCRIBE_ENDPOINT } from '@components/marketing/SubscribeForm';
 import '@styles/contact/contact-form.scss';
 
 interface ContactFormData {
@@ -38,6 +39,28 @@ export const ContactForm = () => {
 
 		if (subjectField) {
 			subjectField.value = `Nuevo contacto web ${InfoData.brandName} — ${formData.name}`;
+		}
+
+		// Registra el contacto en Brevo para la secuencia de seguimiento.
+		// keepalive deja terminar la petición aunque el navegador ya esté
+		// enviando el formulario a FormSubmit; si falla, el correo llega igual.
+		const honey = (form.elements.namedItem('_honey') as HTMLInputElement | null)?.value ?? '';
+		try {
+			void fetch(SUBSCRIBE_ENDPOINT, {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				keepalive: true,
+				body: JSON.stringify({
+					email: formData.email,
+					name: formData.name,
+					company: formData.company,
+					source: 'contact',
+					website: honey,
+					page: window.location.pathname,
+				}),
+			}).catch(() => undefined);
+		} catch {
+			// Nunca bloquear el envío del formulario por el registro en Brevo.
 		}
 
 		setIsSubmitting(true);
@@ -112,7 +135,9 @@ export const ContactForm = () => {
 				</div>
 			</div>
 			<p className="contact-form__note">
-				Tu mensaje llega a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+				Tu mensaje llega a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Después te
+				enviaremos por correo información relacionada con tu consulta; puedes darte de baja en cualquier
+				momento.
 			</p>
 			<button type="submit" className="contact-form__submit" disabled={isSubmitting || !isFormReady}>
 				{isSubmitting ? 'Enviando...' : 'Enviar mensaje'}

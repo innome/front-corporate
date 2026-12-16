@@ -13,6 +13,8 @@ interface Props {
 	image?: string;
 	/** Datos estructurados (JSON-LD) adicionales para esta página. */
 	structuredData?: Record<string, unknown>[];
+	/** Oculta la página de los buscadores (páginas de confirmación, etc.). */
+	noindex?: boolean;
 }
 
 const { brandName } = InfoData;
@@ -23,6 +25,7 @@ const {
 	description = DEFAULT_DESCRIPTION,
 	image = '/logoBlack.png',
 	structuredData = [],
+	noindex = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title} | ${brandName}` : `${brandName} — Elimina cuellos de botella y reduce costos operativos`;
@@ -61,7 +64,7 @@ const jsonLd = [organization, website, ...structuredData];
 		<title>{pageTitle}</title>
 		<meta name="description" content={description} />
 		<meta name="author" content={brandName} />
-		<meta name="robots" content="index, follow, max-image-preview:large" />
+		<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 		<link rel="apple-touch-icon" href="/logoBlack.png" />

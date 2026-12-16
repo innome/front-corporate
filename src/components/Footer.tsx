@@ -6,6 +6,7 @@ import '@styles/footer.scss';
 // Components
 import { CopyText } from '@components/functions/CopyText';
 import NotificationToaster from '@components/Notifications';
+import { SubscribeForm } from '@components/marketing/SubscribeForm';
 import { footerNavGroups, ROUTES } from '@components/navbar/nav-data';
 // Hooks
 import { useThemeColors } from '@hooks/useThemeColors';
@@ -82,6 +83,14 @@ export const Footer = ({ showIntro = true }: FooterProps) => {
 					</ul>
 				</div>
 			</nav>
+
+			<div className="footer-newsletter">
+				<div className="footer-newsletter__text">
+					<h4>Ideas para reducir costos operativos</h4>
+					<p>Un correo al mes con casos reales y procesos que vale la pena automatizar. Sin spam.</p>
+				</div>
+				<SubscribeForm variant="compact" buttonLabel="Suscribirme" />
+			</div>
 
 			<p className='footer-copyright'>
 				&copy; 2025 {brandName}. Todos los derechos reservados.
