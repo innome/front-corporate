@@ -14,41 +14,52 @@ El sitio nunca habla directo con Brevo desde el navegador. Envía los datos a la
 
 Cada contacto llega con estos atributos: `FIRSTNAME`, `EMPRESA` (solo desde contacto), `ORIGEN` ("Suscripción web" o "Formulario de contacto") y `PAGINA` (la URL desde la que se suscribió).
 
-## 2. Configuración en Brevo (una sola vez)
+## 2. Configuración en Brevo
 
-1. **Crear la cuenta** en brevo.com con el correo de la empresa.
-2. **Autenticar el dominio** niyval.com: *Configuración → Remitentes, dominios e IP dedicadas → Dominios → Agregar dominio*. Brevo te da registros DNS (Brevo code, DKIM y DMARC); agrégalos en el proveedor del DNS de niyval.com. Sin esto los correos caen en spam.
-3. **Crear el remitente** `ninovalera@niyval.com` (o el que prefieran, siempre del dominio niyval.com).
-4. **Crear los atributos de contacto** en *Contactos → Configuración → Atributos de contacto*, tipo texto: `EMPRESA`, `ORIGEN`, `PAGINA`. (`FIRSTNAME` ya existe.)
-5. **Crear las listas** en *Contactos → Listas*:
-   - `Leads web`
-   - `Contacto web`
-   Anota el ID numérico de cada una (aparece en la columna ID).
-6. **Crear la plantilla de confirmación** (doble opt-in) en *Campañas → Plantillas → Nueva plantilla*, marcándola como plantilla de doble opt-in. Usa el texto de la sección 4.1. Anota su ID.
-7. **Crear las automatizaciones** en *Automatizaciones*:
+Estado al 16/12/2026: todo configurado salvo las automatizaciones (paso 7).
+
+1. **Cuenta**: "Niño & Valera SAS", con el usuario `info@niyval.com`. Falta verificar el teléfono antes de enviar la primera campaña (aviso en el inicio de Brevo).
+2. **Dominio niyval.com autenticado** (*Configuración → Remitentes, dominio, IP → Dominios*, método manual). Registros en el DNS de GoDaddy:
+
+   | Tipo | Nombre | Valor |
+   |---|---|---|
+   | TXT | `@` | `brevo-code:…` (código de verificación de Brevo) |
+   | CNAME | `brevo1._domainkey` | `b1.niyval-com.dkim.brevo.com` |
+   | CNAME | `brevo2._domainkey` | `b2.niyval-com.dkim.brevo.com` |
+   | TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com` |
+
+   Solo puede existir un registro `_dmarc`: si cambias la política, edita ese registro en vez de crear otro. El MX y el SPF de Google Workspace no se tocaron.
+3. **Remitente**: `info@niyval.com` (verificado). Las respuestas también llegan a `info@niyval.com`.
+4. **Atributos de contacto** (tipo texto): `FIRSTNAME`, `EMPRESA`, `ORIGEN`, `PAGINA`. La cuenta está en español y su atributo de nombre por defecto es `NOMBRE`; se creó `FIRSTNAME` aparte porque es el que usan la función y los correos.
+5. **Listas** (carpeta "Tu primera carpeta"):
+   - `Leads web`: ID **3**
+   - `Contacto web`: ID **4**
+6. **Plantilla de confirmación** "Confirmación doble opt-in (guía)": ID **1**, activa, etiqueta `optin`, HTML con el botón enlazado a `{{ doubleoptin }}` y el texto de la sección 4.1.
+7. **Automatizaciones** (pendiente), en *Automatizaciones*:
    - "Bienvenida leads web": disparador *El contacto se agrega a la lista* `Leads web` → correos de la sección 4.2.
    - "Seguimiento contacto web": disparador *El contacto se agrega a la lista* `Contacto web` → correos de la sección 4.3. Agrega como condición de salida que el contacto responda o que lo marques con el atributo/etiqueta "Llamada agendada".
-8. **Crear la clave de API** en *Configuración → SMTP y API → Claves de API → Generar una nueva clave*. No la compartas por chat ni la subas al repositorio.
+8. **Clave de API** creada en *Configuración → SMTP y API → Claves de API*. Vive solo en Vercel como variable Secret; no la compartas por chat ni la subas al repositorio. Si se filtra, bórrala en Brevo y genera otra.
+9. **IP autorizadas desactivado para claves API** (*Configuración → Seguridad → IP autorizadas*). Vercel llama desde IP que cambian, y con el bloqueo activo Brevo responde `401 unauthorised IP address`. La contrapartida es que la clave funciona desde cualquier IP, por eso hay que cuidarla.
 
 ## 3. Configuración en Vercel
 
-En el proyecto `front-corporate` → *Settings → Environment Variables*, para **Production** y **Preview**:
+En el proyecto `front-corporate` → *Settings → Environment Variables*, entorno **Production**:
 
 | Variable | Valor |
 |---|---|
-| `BREVO_API_KEY` | La clave de API de Brevo |
-| `BREVO_LIST_LEADS_ID` | ID de la lista "Leads web" |
-| `BREVO_LIST_CONTACT_ID` | ID de la lista "Contacto web" |
-| `BREVO_DOI_TEMPLATE_ID` | ID de la plantilla de confirmación |
-| `BREVO_DOI_REDIRECT_URL` | Opcional. Por defecto `https://www.niyval.com/suscripcion-confirmada` |
+| `BREVO_API_KEY` | La clave de API de Brevo (tipo Secret) |
+| `BREVO_LIST_LEADS_ID` | `3` |
+| `BREVO_LIST_CONTACT_ID` | `4` |
+| `BREVO_DOI_TEMPLATE_ID` | `1` |
+| `BREVO_DOI_REDIRECT_URL` | Opcional, sin definir. Por defecto `https://www.niyval.com/suscripcion-confirmada` |
 
-Después de guardar las variables, haz *Redeploy* del último despliegue para que la función las lea.
+Si cambias una variable, haz *Redeploy* del último despliegue para que la función la lea. Para probar en despliegues Preview, agrega las mismas variables también a Preview.
 
-Mientras falten estas variables, el formulario de la guía muestra "No pudimos registrar tu correo" y el formulario de contacto sigue funcionando normal por FormSubmit.
+Si falla la suscripción, el formulario muestra "No pudimos registrar tu correo" y el motivo exacto queda en *Logs* de Vercel con el prefijo `[subscribe]`. El formulario de contacto sigue funcionando por FormSubmit aunque falle Brevo.
 
 ## 4. Borradores de los correos
 
-Tono: tú, directo, centrado en el problema del cliente. Remitente: "José de NIYVAL" o "Equipo NIYVAL". Firma sugerida al final de cada correo:
+Tono: tú, directo, centrado en el problema del cliente. Remitente: `info@niyval.com`, con nombre "José de NIYVAL" o "Equipo NIYVAL" (la plantilla de confirmación usa "NIYVAL"). Firma sugerida al final de cada correo:
 
 > José Niño
 > NIYVAL · Software a la medida
