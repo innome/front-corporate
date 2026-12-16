@@ -98,13 +98,19 @@ export const HeroSection = () => {
 				</a>
 
 				<h1 className="hero__title hero-fade">
-					Software a la medida que hace crecer tu empresa
+					Eliminamos los cuellos de botella que frenan tu empresa
 				</h1>
 
 				<p className="hero__subtitle hero-fade">
-					Diseñamos, construimos y operamos tecnología para empresas en Colombia, Venezuela, España y
-					Andorra.
+					Automatizamos los procesos repetitivos y construimos el software a la medida que tu operación
+					necesita para trabajar más rápido y reducir costos operativos.
 				</p>
+
+				<ul className="hero__pains hero-fade" aria-label="Problemas que resolvemos">
+					<li>Cuellos de botella</li>
+					<li>Procesos repetitivos</li>
+					<li>Costos operativos altos</li>
+				</ul>
 
 				<div className="hero__actions hero-fade">
 					<a href={ROUTES.contacto} className="nival-cta nival-cta--primary hero__cta">

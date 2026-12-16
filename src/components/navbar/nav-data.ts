@@ -73,7 +73,7 @@ export const productosItems: NavLinkItem[] = [
 ];
 
 export const casosItems: NavLinkItem[] = [
-	{ label: 'Ver todos', href: ROUTES.casos, description: 'Proyectos en Colombia, Andorra, Venezuela y España.' },
+	{ label: 'Ver todos', href: ROUTES.casos, description: 'Empresas que ya resolvieron sus cuellos de botella.' },
 	...caseStudies.map((caseItem) => ({
 		label: caseItem.client,
 		href: `${ROUTES.casos}#${caseItem.id}`,

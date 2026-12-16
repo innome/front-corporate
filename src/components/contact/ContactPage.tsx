@@ -47,8 +47,8 @@ export const ContactPage = () => {
 						</p>
 					</div>
 					<div className="contact-page__info-card">
-						<h3>Ubicación</h3>
-						<p>Colombia · Atendemos clientes en toda Latinoamérica</p>
+						<h3>Dónde trabajamos</h3>
+						<p>En remoto, con empresas de cualquier parte del mundo.</p>
 					</div>
 				</aside>
 			</div>

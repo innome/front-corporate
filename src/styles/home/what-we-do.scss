@@ -82,3 +82,11 @@
 		color: var(--color-subtitle);
 	}
 }
+
+.what-we-do__solution {
+	margin-top: 1.2rem;
+	padding-top: 1.2rem;
+	border-top: 1px solid color-mix(in srgb, var(--color-subtitle) 22%, transparent);
+	color: var(--color-secondary) !important;
+	font-weight: 600;
+}
