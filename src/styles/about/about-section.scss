@@ -1,4 +1,5 @@
 @use "src/styles/variables" as *;
+@use "src/styles/shared/surface" as *;
 
 .about-section {
 	display: flex;
@@ -40,7 +41,7 @@
 
 	&__intro {
 		font-size: $font-body-lg;
-		color: var(--color-subtitleInvert);
+		color: var(--color-subtitle);
 		line-height: 1.7;
 	}
 
@@ -57,27 +58,39 @@
 	}
 
 	&__card {
-		background: var(--color-acrylic);
-		border-radius: 2rem;
-		box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.08);
+		@include surface(2.4rem);
+		@include surface-hover;
+		overflow: hidden;
+		isolation: isolate;
 		padding: 3rem 2.4rem;
+
+		&::before {
+			content: '';
+			position: absolute;
+			top: -40%;
+			left: -20%;
+			width: 80%;
+			height: 90%;
+			z-index: -1;
+			opacity: 0.7;
+			@include brand-glow;
+		}
 
 		@media (min-width: 768px) {
 			padding: 4rem 3.2rem;
 		}
 
 		&-title {
-			font-size: $font-heading-md;
-			font-weight: 600;
+			font-size: clamp(3rem, 4.4vw, 4.4rem);
+			font-weight: 700;
+			letter-spacing: -0.03em;
 			margin-bottom: 1.6rem;
-			text-transform: uppercase;
-			letter-spacing: 0.04em;
-			color: var(--color-subtitle);
+			@include gradient-text;
 		}
 
 		&-text {
 			font-size: $font-body-lg;
-			color: var(--color-subtitleInvert);
+			color: var(--color-subtitle);
 			line-height: 1.8;
 		}
 	}
@@ -95,8 +108,9 @@
 
 	&__placeholder {
 		padding: 2.4rem;
-		border-radius: 1.6rem;
-		border: 1px dashed var(--color-subtitle);
+		border-radius: 2rem;
+		border: 1px dashed color-mix(in srgb, var(--color-subtitle) 45%, transparent);
+		background: color-mix(in srgb, var(--color-acrylic) 50%, transparent);
 		text-align: center;
 
 		h3 {
@@ -107,7 +121,7 @@
 
 		p {
 			font-size: $font-body-md;
-			color: var(--color-subtitleInvert);
+			color: var(--color-subtitle);
 			font-style: italic;
 		}
 	}

@@ -1,4 +1,5 @@
 @use "src/styles/variables" as *;
+@use "src/styles/shared/surface" as *;
 
 .solution-guide {
 	display: flex;
@@ -40,7 +41,7 @@
 
 	&__subtitle {
 		font-size: $font-body-lg;
-		color: var(--color-subtitleInvert);
+		color: var(--color-subtitle);
 	}
 
 	&__steps {
@@ -54,13 +55,12 @@
 
 	&__step {
 		display: grid;
-		grid-template-columns: 8rem 1fr;
-		gap: 2rem;
-		padding: 2rem 0;
+		grid-template-columns: 7.2rem 1fr;
+		gap: 2.4rem;
 
 		@media (max-width: 600px) {
-			grid-template-columns: 5rem 1fr;
-			gap: 1.2rem;
+			grid-template-columns: 4.8rem 1fr;
+			gap: 1.4rem;
 		}
 	}
 
@@ -72,38 +72,55 @@
 	}
 
 	&__number {
-		font-size: clamp(2.4rem, 5vw, 3.6rem);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 5.6rem;
+		height: 5.6rem;
+		border-radius: 50%;
+		background: radial-gradient(circle at 30% 30%, #6d86d8, $brand-blue 70%);
+		color: #ffffff;
+		font-size: 1.8rem;
 		font-weight: 700;
-		color: var(--color-subtitle);
-		line-height: 1;
+		box-shadow: 0 0 0 0.6rem rgba($brand-blue, 0.15), 0 0.8rem 3rem rgba($brand-blue, 0.5);
 		z-index: 1;
+
+		@media (max-width: 600px) {
+			width: 4.4rem;
+			height: 4.4rem;
+			font-size: 1.5rem;
+		}
 	}
 
 	&__connector {
 		flex: 1;
 		width: 2px;
-		min-height: 4rem;
-		background: linear-gradient(
-			to bottom,
-			var(--color-subtitle),
-			var(--color-acrylic)
-		);
-		margin-top: 1rem;
+		min-height: 3rem;
+		margin: 0.8rem 0;
+		background: linear-gradient(to bottom, rgba($brand-blue, 0.8), rgba($brand-blue, 0.05));
 	}
 
 	&__step-content {
-		padding-top: 0.4rem;
+		@include surface(2rem);
+		@include surface-hover;
+		padding: 2.8rem 3.2rem;
+		margin-bottom: 2.4rem;
+
+		@media (max-width: 600px) {
+			padding: 2rem;
+		}
 	}
 
 	&__step-title {
 		font-size: $font-heading-sm;
-		font-weight: 600;
+		font-weight: 700;
+		letter-spacing: -0.01em;
 		margin-bottom: 0.8rem;
 	}
 
 	&__step-desc {
 		font-size: $font-body-lg;
-		color: var(--color-subtitleInvert);
+		color: var(--color-subtitle);
 		line-height: 1.7;
 		max-width: 55ch;
 	}

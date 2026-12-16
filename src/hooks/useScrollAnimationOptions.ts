@@ -95,6 +95,13 @@ export const useScrollAnimation = (options: ScrollAnimationOptions = {}) => {
 
         observer.observe(root);
 
+        // Si el bloque ya está en pantalla al montar (p. ej. el hero), anima de inmediato
+        // en lugar de esperar al observer, que puede no dispararse en algunos viewports.
+        const rect = root.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+            animateElements();
+        }
+
         return () => {
             observer.disconnect();
             scope.current?.revert();

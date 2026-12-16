@@ -6,7 +6,7 @@ import { MegaMenuSoluciones } from './MegaMenuSoluciones';
 import { DropdownGrid } from './DropdownGrid';
 import { DropdownSimple } from './DropdownSimple';
 import InfoData from '@database/info';
-import { capacidadesItems, casosItems, companiaItems, productosItems, ROUTES } from './nav-data';
+import { capacidadesItems, casosItems, companiaItems, productosItems, PUNCH_URL, ROUTES } from './nav-data';
 import '@styles/navbar/navbar.scss';
 
 type NavMenuId = 'soluciones' | 'capacidades' | 'productos' | 'casos' | 'compania' | null;
@@ -193,7 +193,7 @@ export const Navbar = () => {
 					</div>
 
 					<a href={ROUTES.contacto} className="navbar__cta" onClick={handleNavigate}>
-						Contáctanos
+						Agenda una llamada
 					</a>
 				</nav>
 
@@ -246,8 +246,17 @@ export const Navbar = () => {
 							)}
 						</div>
 					))}
+					<a
+						href={PUNCH_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="navbar__mobile-cta navbar__mobile-cta--punch"
+						onClick={handleNavigate}
+					>
+						Reserva con Punch Booking <span aria-hidden="true">↗</span>
+					</a>
 					<a href={ROUTES.contacto} className="navbar__mobile-cta" onClick={handleNavigate}>
-						Contáctanos
+						Agenda una llamada
 					</a>
 				</nav>
 			</div>

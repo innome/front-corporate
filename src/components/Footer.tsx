@@ -1,5 +1,6 @@
 // Icons
 import { Email } from '@assets/icons/email';
+import { Linkedin } from '@assets/icons/linkedIn';
 // Styles
 import '@styles/footer.scss';
 // Components
@@ -10,34 +11,40 @@ import { footerNavGroups, ROUTES } from '@components/navbar/nav-data';
 import { useThemeColors } from '@hooks/useThemeColors';
 import InfoData from '@database/info';
 
-export const Footer = () => {
-	const { email } = InfoData.contactRed;
+interface FooterProps {
+	/** Oculta el bloque de invitación cuando la página ya cierra con su propio llamado a la acción. */
+	showIntro?: boolean;
+}
+
+export const Footer = ({ showIntro = true }: FooterProps) => {
+	const { email, linkedin } = InfoData.contactRed;
 	const { brandName } = InfoData;
 	const theme = useThemeColors();
 
 	return (
 		<footer className='container-footer'>
 			<NotificationToaster />
-			<div className='container-footer-detailsInfo'>
-				<h3 className='footer-title'>
-					¿Tienes un proyecto en mente o quieres saber cómo podemos ayudarte?
-				</h3>
-				<p className='footer-subtitle'>
-					Completa el formulario de contacto o escríbenos directamente.
-				</p>
-				<div className='footer-links'>
-					<a href={ROUTES.contacto} className="footer-form-link">
-						Ir al formulario de contacto
-					</a>
-					<a href={`mailto:${email}`} className="footer-email-link">
-						{email}
-					</a>
-					<CopyText text={email} subject="Correo" Icon={<Email colorPrimary={theme.secondary} />}>
-						<Email className='btn_link' colorPrimary={theme.secondary} width="30" height="30" />
-					</CopyText>
+			{showIntro && (
+				<div className='container-footer-detailsInfo'>
+					<h3 className='footer-title'>
+						¿Tienes un proyecto en mente o quieres saber cómo podemos ayudarte?
+					</h3>
+					<p className='footer-subtitle'>
+						Completa el formulario de contacto o escríbenos directamente.
+					</p>
+					<div className='footer-links'>
+						<a href={ROUTES.contacto} className="footer-form-link">
+							Ir al formulario de contacto
+						</a>
+						<a href={`mailto:${email}`} className="footer-email-link">
+							{email}
+						</a>
+						<CopyText text={email} subject="Correo" Icon={<Email colorPrimary={theme.secondary} />}>
+							<Email className='btn_link' colorPrimary={theme.secondary} width="30" height="30" />
+						</CopyText>
+					</div>
 				</div>
-			</div>
-
+			)}
 			<nav className="footer-nav" aria-label="Enlaces del sitio">
 				{footerNavGroups.map((group) => (
 					<div key={group.title} className="footer-nav__group">
@@ -59,6 +66,18 @@ export const Footer = () => {
 						</li>
 						<li>
 							<a href={`mailto:${email}`}>{email}</a>
+						</li>
+						<li>
+							<a
+								href={linkedin}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="footer-nav__social"
+								aria-label="LinkedIn de NIYVAL (se abre en una pestaña nueva)"
+							>
+								<Linkedin colorPrimary="currentColor" width="16" height="16" />
+								LinkedIn
+							</a>
 						</li>
 					</ul>
 				</div>
