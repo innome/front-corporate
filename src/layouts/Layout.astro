@@ -1,37 +1,90 @@
 ---
 import { Navbar } from '@components/navbar/Navbar';
+import InfoData from '@database/info';
+import { SITE_URL, DEFAULT_DESCRIPTION, absoluteUrl } from '../seo/site';
 import '../styles/global.scss';
 
-const brandName = 'NIYVAL';
+interface Props {
+	/** Título propio de la página. La marca se agrega al final; en la home se usa tal cual. */
+	title?: string;
+	/** Descripción para buscadores y redes sociales (ideal: 120–160 caracteres). */
+	description?: string;
+	/** Imagen para compartir en redes. Ruta absoluta o relativa al sitio. */
+	image?: string;
+	/** Datos estructurados (JSON-LD) adicionales para esta página. */
+	structuredData?: Record<string, unknown>[];
+}
+
+const { brandName } = InfoData;
+const { linkedin, email } = InfoData.contactRed;
+
+const {
+	title,
+	description = DEFAULT_DESCRIPTION,
+	image = '/logoBlack.png',
+	structuredData = [],
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${brandName}` : `${brandName} — Software a la medida para empresas`;
+const canonicalUrl = absoluteUrl(Astro.url.pathname);
+const imageUrl = absoluteUrl(image);
+
+const organization = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	'@id': `${SITE_URL}/#organization`,
+	name: brandName,
+	url: `${SITE_URL}/`,
+	logo: absoluteUrl('/logoBlack.png'),
+	email,
+	sameAs: [linkedin],
+	areaServed: ['CO', 'VE', 'ES', 'AD'],
+};
+
+const website = {
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	'@id': `${SITE_URL}/#website`,
+	url: `${SITE_URL}/`,
+	name: brandName,
+	inLanguage: 'es',
+	publisher: { '@id': `${SITE_URL}/#organization` },
+};
+
+const jsonLd = [organization, website, ...structuredData];
 ---
 <!doctype html>
-<html lang="es-CO">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-		<title>{brandName} — Software a la medida</title>
-		<meta name="description" content="Diseñamos software a la medida y soluciones tecnológicas que potencian tu negocio. Desde Colombia, para toda Latinoamérica." />
-		<meta name="keywords" content="software a la medida, desarrollo, tecnología, Colombia, automatización" />
+		<title>{pageTitle}</title>
+		<meta name="description" content={description} />
 		<meta name="author" content={brandName} />
-		<link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-		<link rel="canonical" href="https://www.niyval.com/" />
+		<meta name="robots" content="index, follow, max-image-preview:large" />
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" href="/logoBlack.png" />
+		<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
 		<!-- Open Graph -->
 		<meta property="og:type" content="website" />
-		<meta property="og:title" content={`${brandName} — Software a la medida`} />
-		<meta property="og:description" content="Diseñamos software a la medida y soluciones tecnológicas que potencian tu negocio." />
-		<meta property="og:url" content="https://www.niyval.com/" />
-		<meta property="og:image" content="https://www.niyval.com/logoBlack.png" />
-		<meta property="og:image:alt" content={`${brandName} — Soluciones tecnológicas a la medida`} />
+		<meta property="og:site_name" content={brandName} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:alt" content={`${brandName} — Software a la medida`} />
 		<meta property="og:locale" content="es_CO" />
 
-		<!-- Twitter Card -->
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={`${brandName} — Software a la medida`} />
-		<meta name="twitter:description" content="Diseñamos software a la medida y soluciones tecnológicas que potencian tu negocio." />
-		<meta name="twitter:image" content="https://www.niyval.com/logoBlack.png" />
-		<meta name="twitter:image:alt" content={`${brandName} — Soluciones tecnológicas a la medida`} />
+		<!-- Twitter Card: el logo es cuadrado, así que se usa la tarjeta pequeña -->
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
+
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 	</head>
 	<body>
 		<Navbar client:load />

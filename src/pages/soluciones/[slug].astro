@@ -13,6 +13,6 @@ export function getStaticPaths() {
 const { content } = Astro.props;
 ---
 
-<Layout>
+<Layout title={content.title} description={`${content.tagline} ${content.description}`}>
 	<SolucionDetailEntry client:load content={content} />
 </Layout>
