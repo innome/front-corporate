@@ -26,9 +26,9 @@ export const CasesSection = ({ showHeader = true }: { showHeader?: boolean }) =>
 			{showHeader && (
 				<div className="cases-section__header cases-fade">
 					<p className="cases-section__eyebrow">Casos de éxito</p>
-					<h2 className="cases-section__title">Resultados en distintos países</h2>
+					<h2 className="cases-section__title">Resultados que se notan en la operación</h2>
 					<p className="cases-section__subtitle">
-						De Colombia a Andorra, ayudamos a empresas a integrar sistemas, automatizar procesos y tomar mejores decisiones.
+						Ayudamos a empresas a quitar cuellos de botella, automatizar procesos y tomar mejores decisiones con sus datos.
 					</p>
 				</div>
 			)}

@@ -5,21 +5,27 @@ import '@styles/home/what-we-do.scss';
 const pillars = [
 	{
 		number: '01',
-		title: 'Software a la medida',
-		description: 'Sistemas hechos para tu operación, no al revés. Del diseño al despliegue.',
+		title: 'Cuellos de botella',
+		description:
+			'Aprobaciones que se atascan, información repartida en hojas de cálculo y procesos que dependen de una sola persona.',
+		solution: 'Rediseñamos el flujo y lo llevamos a software a la medida.',
 		href: '/soluciones/software-a-la-medida',
 	},
 	{
 		number: '02',
-		title: 'Tercerización estratégica',
-		description: 'Un equipo de NIYVAL embebido en tu día a día para sostener y hacer crecer tu IT.',
-		href: ROUTES.soluciones,
+		title: 'Procesos repetitivos',
+		description:
+			'Tu equipo pasa horas copiando datos entre sistemas, armando reportes a mano y corrigiendo errores.',
+		solution: 'Los automatizamos con integraciones e IA donde de verdad suma.',
+		href: '/soluciones/automatizacion-procesos',
 	},
 	{
 		number: '03',
-		title: 'Automatización e IA',
-		description: 'Menos tareas manuales y más tiempo para lo importante, con IA donde de verdad suma.',
-		href: '/soluciones/automatizacion-procesos',
+		title: 'Costos operativos altos',
+		description:
+			'Pagas licencias que no encajan, horas de trabajo manual y un equipo de IT que no da abasto.',
+		solution: 'Sistemas que escalan sin sumar gente y un equipo técnico cuando lo necesitas.',
+		href: '/soluciones/tercerizacion-estrategica',
 	},
 ];
 
@@ -38,9 +44,9 @@ export const WhatWeDoSection = () => {
 	return (
 		<section className="what-we-do" id="que-hacemos" ref={sectionRef}>
 			<header className="what-we-do__header what-we-do-fade">
-				<span className="what-we-do__eyebrow">Qué hacemos</span>
-				<h2>Convertimos procesos complejos en software simple</h2>
-				<p>Tres formas de trabajar con NIYVAL, según lo que tu empresa necesita hoy.</p>
+				<span className="what-we-do__eyebrow">Qué resolvemos</span>
+				<h2>¿Tu operación se ve así?</h2>
+				<p>Estos son los problemas que más frenan a las empresas. Así los resolvemos en NIYVAL.</p>
 			</header>
 
 			<div className="what-we-do__grid">
@@ -49,7 +55,8 @@ export const WhatWeDoSection = () => {
 						<span className="what-we-do__number">{pillar.number}</span>
 						<h3>{pillar.title}</h3>
 						<p>{pillar.description}</p>
-						<span className="what-we-do__arrow">Ver más →</span>
+						<p className="what-we-do__solution">{pillar.solution}</p>
+						<span className="what-we-do__arrow">Cómo lo resolvemos →</span>
 					</a>
 				))}
 			</div>
