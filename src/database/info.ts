@@ -2,7 +2,7 @@ const Info = {
 	brandName: 'NIYVAL',
 	contactRed: {
 		email: 'ninovalera@niyval.com',
-		linkedin: '/',
+		linkedin: 'https://www.linkedin.com/company/ni%C3%B1o-valera-sas/',
 		instagram: '/',
 	},
 };

@@ -1,0 +1,84 @@
+@use "src/styles/variables" as *;
+@use "src/styles/shared/surface" as *;
+
+.what-we-do {
+	padding: 8rem 2rem;
+	max-width: 120rem;
+	margin: 0 auto;
+
+	.what-we-do-fade {
+		opacity: 0;
+	}
+
+	&__header {
+		text-align: center;
+		max-width: 60ch;
+		margin: 0 auto 4.8rem;
+
+		h2 {
+			font-size: $font-heading-lg;
+			font-weight: 600;
+			line-height: 1.15;
+			margin: 1rem 0 1.6rem;
+		}
+
+		p {
+			font-size: $font-body-lg;
+			color: var(--color-subtitle);
+			line-height: 1.6;
+		}
+	}
+
+	&__eyebrow {
+		font-size: $font-body-sm;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-subtitle);
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1.6rem;
+
+		@media (min-width: 900px) {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	&__card {
+		display: flex;
+		flex-direction: column;
+		padding: 2.8rem;
+		@include surface(2rem);
+		@include surface-hover;
+		color: var(--color-secondary);
+
+		h3 {
+			font-size: $font-heading-sm;
+			font-weight: 600;
+			margin: 1.2rem 0 0.8rem;
+		}
+
+		p {
+			flex: 1;
+			font-size: $font-body-md;
+			line-height: 1.6;
+			color: var(--color-subtitle);
+			margin-bottom: 1.6rem;
+		}
+	}
+
+	&__number {
+		font-size: $font-body-sm;
+		font-weight: 700;
+		color: var(--color-subtitle);
+	}
+
+	&__arrow {
+		font-size: $font-body-sm;
+		font-weight: 600;
+		color: var(--color-subtitle);
+	}
+}

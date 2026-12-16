@@ -1,6 +1,7 @@
 import InfoData from '@database/info';
 import { HeroSection } from './hero/HeroSection';
 import { Footer } from './Footer';
+import { WhatWeDoSection } from './home/WhatWeDoSection';
 import { homeQuickLinks, ROUTES } from '@components/navbar/nav-data';
 import { useScrollAnimation } from '@hooks/useScrollAnimationOptions';
 import '@styles/home/home-landing.scss';
@@ -27,6 +28,7 @@ export const Home = () => {
 	return (
 		<main>
 			<HeroSection />
+			<WhatWeDoSection />
 
 			<section className="home-links" ref={sectionRef}>
 				<div className="home-links__header home-link-fade">

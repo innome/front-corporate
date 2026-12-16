@@ -1,4 +1,5 @@
 import { PageHero } from '@components/layout/PageHero';
+import { PageCta } from '@components/layout/PageCta';
 import { Footer } from '@components/Footer';
 import { capacidadesPages } from '@data/pages-content';
 import { ROUTES } from '@components/navbar/nav-data';
@@ -43,7 +44,8 @@ export const CapacidadesPage = () => {
 					</a>
 				))}
 			</section>
-			<Footer />
+			<PageCta />
+			<Footer showIntro={false} />
 		</main>
 	);
 };

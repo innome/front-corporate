@@ -1,0 +1,42 @@
+// Superficies compartidas del rediseño: tarjetas con borde fino, brillo superior
+// y halo azul de marca al interactuar. Funcionan en los tres temas porque se
+// apoyan en las variables de color del tema activo.
+
+$brand-blue: #3e5dbb;
+$brand-violet: #6b5bd6;
+
+@mixin surface($radius: 2rem) {
+	position: relative;
+	background: var(--color-acrylic);
+	border-radius: $radius;
+	border: 1px solid color-mix(in srgb, var(--color-subtitle) 28%, transparent);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+	transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@mixin surface-hover {
+	&:hover {
+		transform: translateY(-4px);
+		border-color: color-mix(in srgb, var(--color-subtitle) 65%, transparent);
+		box-shadow:
+			inset 0 1px 0 rgba(255, 255, 255, 0.08),
+			0 2rem 6rem rgba($brand-blue, 0.22);
+	}
+}
+
+// Luz de marca para el fondo de un hero
+@mixin brand-glow {
+	background:
+		radial-gradient(ellipse 40% 45% at 50% 50%, rgba($brand-blue, 0.42), transparent 70%),
+		radial-gradient(ellipse 30% 35% at 30% 60%, rgba($brand-violet, 0.22), transparent 70%);
+	filter: blur(20px);
+	pointer-events: none;
+}
+
+// Texto con degradado del color principal del tema al subtítulo
+@mixin gradient-text {
+	background: linear-gradient(180deg, var(--color-secondary) 35%, var(--color-subtitle) 115%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}

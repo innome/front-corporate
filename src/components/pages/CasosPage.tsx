@@ -1,4 +1,5 @@
 import { PageHero } from '@components/layout/PageHero';
+import { PageCta } from '@components/layout/PageCta';
 import { CasesSection } from '@components/cases/CasesSection';
 import { Footer } from '@components/Footer';
 
@@ -10,6 +11,7 @@ export const CasosPage = () => (
 			subtitle="Integraciones, plataformas a medida y automatización con impacto medible en varios países."
 		/>
 		<CasesSection showHeader={false} />
-		<Footer />
+		<PageCta />
+		<Footer showIntro={false} />
 	</main>
 );

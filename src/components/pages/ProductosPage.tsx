@@ -1,4 +1,5 @@
 import { PageHero } from '@components/layout/PageHero';
+import { PageCta } from '@components/layout/PageCta';
 import { ProductsSection } from '@components/products/ProductsSection';
 import { Footer } from '@components/Footer';
 
@@ -10,6 +11,7 @@ export const ProductosPage = () => (
 			subtitle="Productos propios de NIYVAL para industrias específicas. Probados en operaciones reales."
 		/>
 		<ProductsSection showHeader={false} />
-		<Footer />
+		<PageCta />
+		<Footer showIntro={false} />
 	</main>
 );

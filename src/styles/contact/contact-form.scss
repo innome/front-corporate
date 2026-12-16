@@ -1,4 +1,5 @@
 @use "src/styles/variables" as *;
+@use "src/styles/shared/surface" as *;
 
 .contact-form {
 	width: 100%;
@@ -35,21 +36,26 @@
 		textarea {
 			font-family: inherit;
 			font-size: $font-body-md;
-			padding: 1.2rem 1.4rem;
-			border-radius: 1rem;
-			border: 1px solid var(--color-subtitle);
-			background: var(--color-primary);
+			padding: 1.4rem 1.6rem;
+			border-radius: 1.2rem;
+			border: 1px solid color-mix(in srgb, var(--color-subtitle) 35%, transparent);
+			background: color-mix(in srgb, var(--color-primary) 70%, transparent);
 			color: var(--color-secondary);
-			transition: border-color 0.2s ease, box-shadow 0.2s ease;
+			transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 
 			&::placeholder {
-				color: var(--color-subtitle);
+				color: color-mix(in srgb, var(--color-subtitle) 75%, transparent);
+			}
+
+			&:hover {
+				border-color: color-mix(in srgb, var(--color-subtitle) 60%, transparent);
 			}
 
 			&:focus {
 				outline: none;
-				border-color: var(--color-secondary);
-				box-shadow: 0 0 0 3px var(--color-acrylic);
+				border-color: $brand-blue;
+				background: var(--color-primary);
+				box-shadow: 0 0 0 4px rgba($brand-blue, 0.25);
 			}
 		}
 
@@ -61,7 +67,7 @@
 
 	&__submit {
 		width: 100%;
-		padding: 1.4rem 2rem;
+		padding: 1.5rem 3rem;
 		border: none;
 		border-radius: 999px;
 		background: var(--color-secondary);
@@ -70,10 +76,12 @@
 		font-size: $font-body-md;
 		font-weight: 600;
 		cursor: pointer;
-		transition: transform 0.2s ease, opacity 0.2s ease;
+		box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 1rem 4rem rgba($brand-blue, 0.4);
+		transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
 
 		&:hover:not(:disabled) {
 			transform: translateY(-2px);
+			box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 1.4rem 5rem rgba($brand-blue, 0.55);
 		}
 
 		&:disabled {
@@ -89,7 +97,7 @@
 
 	&__note {
 		font-size: $font-body-sm;
-		color: var(--color-subtitleInvert);
+		color: var(--color-subtitle);
 		margin-bottom: 1.6rem;
 
 		a {
@@ -128,10 +136,22 @@
 	}
 
 	&__form-card {
-		background: var(--color-acrylic);
-		border-radius: 2rem;
-		box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.08);
+		@include surface(2.4rem);
+		overflow: hidden;
+		isolation: isolate;
 		padding: 2.4rem;
+
+		&::before {
+			content: '';
+			position: absolute;
+			top: -45%;
+			left: 10%;
+			width: 80%;
+			height: 80%;
+			z-index: -1;
+			opacity: 0.6;
+			@include brand-glow;
+		}
 
 		@media (min-width: 768px) {
 			padding: 3.2rem;
@@ -145,9 +165,9 @@
 	}
 
 	&__info-card {
-		background: var(--color-acrylic);
-		border-radius: 1.6rem;
-		padding: 2rem;
+		@include surface(2rem);
+		@include surface-hover;
+		padding: 2.4rem;
 
 		h3 {
 			font-size: $font-heading-sm;
@@ -158,7 +178,7 @@
 		p,
 		a {
 			font-size: $font-body-md;
-			color: var(--color-subtitleInvert);
+			color: var(--color-subtitle);
 			line-height: 1.6;
 		}
 

@@ -1,4 +1,5 @@
 import { PageHero } from '@components/layout/PageHero';
+import { PageCta } from '@components/layout/PageCta';
 import { SolutionsSection } from '@components/solutions/SolutionsSection';
 import { Footer } from '@components/Footer';
 
@@ -10,6 +11,7 @@ export const SolucionesPage = () => (
 			subtitle="Elige una solución o explora cada servicio en detalle desde el menú."
 		/>
 		<SolutionsSection showHeader={false} />
-		<Footer />
+		<PageCta />
+		<Footer showIntro={false} />
 	</main>
 );

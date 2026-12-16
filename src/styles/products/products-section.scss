@@ -1,4 +1,5 @@
 @use "src/styles/variables" as *;
+@use "src/styles/shared/surface" as *;
 
 .products-section {
 	display: flex;
@@ -40,7 +41,7 @@
 
 	&__subtitle {
 		font-size: $font-body-lg;
-		color: var(--color-subtitleInvert);
+		color: var(--color-subtitle);
 		line-height: 1.6;
 	}
 
@@ -57,15 +58,18 @@
 
 	&__card {
 		position: relative;
-		background: var(--color-acrylic);
-		border-radius: 2rem;
-		box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.08);
-		padding: 2.4rem;
+		@include surface(2.4rem);
+		@include surface-hover;
+		padding: 3.2rem;
 		display: flex;
 		flex-direction: column;
 
 		&--featured {
-			border: 2px solid var(--color-secondary);
+			border: 1px solid rgba($brand-blue, 0.8);
+			background:
+				radial-gradient(ellipse 60% 120% at 100% 0%, rgba($brand-blue, 0.28), transparent 70%),
+				var(--color-acrylic);
+			box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2rem 6rem rgba($brand-blue, 0.2);
 
 			@media (min-width: 768px) {
 				grid-column: 1 / -1;
@@ -101,6 +105,7 @@
 	&__badge {
 		display: inline-block;
 		align-self: flex-start;
+		justify-self: start;
 		padding: 0.5rem 1.2rem;
 		border-radius: 999px;
 		background: var(--color-secondary);
@@ -111,9 +116,11 @@
 	}
 
 	&__card-name {
-		font-size: $font-heading-sm;
+		font-size: clamp(2.4rem, 3vw, 3.2rem);
 		font-weight: 700;
+		letter-spacing: -0.02em;
 		margin-bottom: 0.6rem;
+		@include gradient-text;
 	}
 
 	&__card-tagline {
@@ -125,31 +132,41 @@
 
 	&__card-desc {
 		font-size: $font-body-md;
-		color: var(--color-subtitleInvert);
+		color: var(--color-subtitle);
 		line-height: 1.7;
 		flex: 1;
 		margin-bottom: 1.2rem;
 	}
 
 	&__card-audience {
+		align-self: flex-start;
+		justify-self: start;
+		padding: 0.5rem 1.2rem;
+		border-radius: 999px;
+		border: 1px solid color-mix(in srgb, var(--color-subtitle) 35%, transparent);
 		font-size: $font-body-sm;
 		font-weight: 600;
 		color: var(--color-subtitle);
-		margin-bottom: 2rem;
+		margin-bottom: 2.4rem;
 	}
 
 	&__link {
 		align-self: flex-start;
-		padding: 1rem 1.8rem;
+		padding: 1.2rem 2.2rem;
 		border-radius: 999px;
 		background: var(--color-secondary);
 		color: var(--color-primary);
 		font-size: $font-body-sm;
 		font-weight: 600;
-		transition: transform 0.2s ease, opacity 0.2s ease;
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+		&::after {
+			content: ' →';
+		}
 
 		&:hover {
 			transform: translateY(-2px);
+			box-shadow: 0 1rem 3rem rgba($brand-blue, 0.45);
 		}
 
 		&--secondary {

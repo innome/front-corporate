@@ -16,10 +16,10 @@ export const PageHero = ({ eyebrow, title, subtitle, children }: PageHeroProps) 
 				selector: '.page-hero-fade',
 				animation: {
 					opacity: [0, 1],
-					translateY: [50, 0],
+					translateY: [40, 0],
 					duration: 900,
 					easing: 'easeOutQuart',
-					staggerDelay: 120,
+					staggerDelay: 110,
 				},
 			},
 		],
@@ -29,6 +29,8 @@ export const PageHero = ({ eyebrow, title, subtitle, children }: PageHeroProps) 
 
 	return (
 		<section className="page-hero" ref={sectionRef}>
+			<div className="page-hero__glow" aria-hidden="true" />
+			<div className="page-hero__grid" aria-hidden="true" />
 			<div className="page-hero__content">
 				{eyebrow && <p className="page-hero__eyebrow page-hero-fade">{eyebrow}</p>}
 				<h1 className="page-hero__title page-hero-fade">{title}</h1>
