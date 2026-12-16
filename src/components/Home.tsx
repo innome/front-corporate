@@ -2,6 +2,7 @@ import InfoData from '@database/info';
 import { HeroSection } from './hero/HeroSection';
 import { Footer } from './Footer';
 import { WhatWeDoSection } from './home/WhatWeDoSection';
+import { LeadMagnetSection } from './marketing/LeadMagnetSection';
 import { homeQuickLinks, ROUTES } from '@components/navbar/nav-data';
 import { useScrollAnimation } from '@hooks/useScrollAnimationOptions';
 import '@styles/home/home-landing.scss';
@@ -50,6 +51,8 @@ export const Home = () => {
 					</a>
 				</div>
 			</section>
+
+			<LeadMagnetSection />
 
 			<Footer />
 		</main>
