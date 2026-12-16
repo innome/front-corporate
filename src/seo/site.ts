@@ -4,7 +4,7 @@ import { solucionesPages, capacidadesPages } from '../data/pages-content';
 export const SITE_URL = 'https://www.niyval.com';
 
 export const DEFAULT_DESCRIPTION =
-	'Desarrollamos software a la medida, automatización e integraciones para empresas en Colombia, Venezuela, España y Andorra. Agenda una llamada con NIYVAL.';
+	'Eliminamos cuellos de botella, automatizamos procesos repetitivos y reducimos costos operativos con software a la medida. Agenda una llamada con NIYVAL.';
 
 /**
  * Convierte una ruta en URL absoluta y canónica: sin barra final (salvo la home),
