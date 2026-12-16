@@ -106,12 +106,6 @@ export const HeroSection = () => {
 					necesita para trabajar más rápido y reducir costos operativos.
 				</p>
 
-				<ul className="hero__pains hero-fade" aria-label="Problemas que resolvemos">
-					<li>Cuellos de botella</li>
-					<li>Procesos repetitivos</li>
-					<li>Costos operativos altos</li>
-				</ul>
-
 				<div className="hero__actions hero-fade">
 					<a href={ROUTES.contacto} className="nival-cta nival-cta--primary hero__cta">
 						Agenda una llamada <span aria-hidden="true">→</span>
