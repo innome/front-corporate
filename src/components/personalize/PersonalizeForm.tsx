@@ -24,7 +24,7 @@ export const PersonalizeForm = () => {
 	const [nextUrl, setNextUrl] = useState('');
 
 	useEffect(() => {
-		setNextUrl(`${window.location.origin}/personaliza/gracias`);
+		setNextUrl(`${window.location.origin}/personalize/thanks`);
 
 		// Al volver con "atrás" el navegador puede restaurar la página con el botón bloqueado.
 		const restore = () => setIsSubmitting(false);
