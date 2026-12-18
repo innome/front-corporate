@@ -16,15 +16,13 @@ export interface ProductItem {
 
 export interface CaseStudyItem {
 	id: string;
+	/** Descripción anónima: no publicar nombres de clientes, sus sistemas ni sus bancos. */
 	client: string;
 	region: string;
 	industry: string;
 	title: string;
 	description: string;
 	highlights: string[];
-	logoSrc: string;
-	logoAlt: string;
-	website?: string;
 }
 
 export const products: ProductItem[] = [
@@ -59,77 +57,66 @@ export const products: ProductItem[] = [
 		name: 'Turpial',
 		tagline: 'Proveedores bajo control',
 		description:
-			'Solución desplegada en Venezuela para la gestión de proveedores de Farmatodo. Centraliza datos, seguimiento y decisiones cuando manejas relaciones comerciales a gran escala.',
+			'Solución desplegada para la gestión de proveedores de una cadena de retail farmacéutico. Centraliza datos, seguimiento y decisiones cuando manejas relaciones comerciales a gran escala.',
 		audience: 'Retail farmacéutico y cadenas con red de proveedores',
 	},
 ];
 
 export const caseStudies: CaseStudyItem[] = [
 	{
-		id: 'tcl',
-		client: 'TCL',
-		region: 'Colombia · China',
+		id: 'tecnologia',
+		client: 'Multinacional de tecnología',
+		region: 'Latinoamérica',
 		industry: 'Tecnología',
 		title: 'Integración financiera y automatización de nómina',
 		description:
-			'TCL, gigante global de tecnología, nos eligió como aliado para conectar sus sistemas de facturación y acelerar procesos que antes dependían del trabajo manual.',
+			'Una empresa multinacional nos eligió como aliado para conectar sus sistemas de facturación y acelerar procesos que antes dependían del trabajo manual.',
 		highlights: [
-			'Integración entre SIIGO y ARK como pilar de su operación contable',
-			'Traductor de nómina desde SIIGO para cargas masivas a Citibank y otros bancos',
+			'Integración del sistema contable con sus otras herramientas',
+			'Traductor de nómina para cargas masivas a los bancos',
 			'Macros a medida que simplificaron tareas repetitivas del equipo',
 		],
-		logoSrc: '/logos/casos/tcl.png',
-		logoAlt: 'Logo TCL',
-		website: 'https://www.tcl.com/co/es',
 	},
 	{
-		id: 'montandor',
-		client: 'Montandor S.L.U.',
-		region: 'Andorra',
+		id: 'retail',
+		client: 'Empresa de retail',
+		region: 'Europa',
 		industry: 'Retail',
 		title: 'APIs, e-commerce e IT tercerizado',
 		description:
-			'Montandor S.L.U. confió en nosotros para diseñar y conectar el ecosistema digital de su operación retail: integraciones, contenido automatizado y un equipo de NIYVAL embebido en su día a día.',
+			'Una empresa de retail confió en nosotros para diseñar y conectar el ecosistema digital de su operación retail: integraciones, contenido automatizado y un equipo de NIYVAL embebido en su día a día.',
 		highlights: [
 			'Integración y desarrollo de APIs para plataformas de retail',
 			'Contenido para e-commerce generado con procesos automatizados e IA',
 			'Tercerización de tareas diarias de IT con nuestro equipo dedicado',
 		],
-		logoSrc: '/logos/casos/montandor.png',
-		logoAlt: 'Logo Montandor S.L.U.',
-		website: 'http://montandor.com/?locale=es',
 	},
 	{
-		id: 'sanylan',
-		client: 'Grupo Sanylan',
-		region: 'Venezuela',
+		id: 'consultoria',
+		client: 'Grupo de consultoría',
+		region: 'Latinoamérica',
 		industry: 'Consultoría',
 		title: 'Plataforma de datos para decisiones de negocio',
 		description:
-			'Grupo Sanylan necesitaba ordenar información masiva de proveedores para decidir con datos, no con intuición. Construimos una plataforma a medida que convirtió el caos en criterio.',
+			'Un grupo de consultoría necesitaba ordenar información masiva de proveedores para decidir con datos, no con intuición. Construimos una plataforma a medida que convirtió el caos en criterio.',
 		highlights: [
 			'Gestión centralizada de datos de proveedores a gran escala',
 			'Tableros y flujos orientados a decisiones comerciales',
 			'Arquitectura pensada para crecer con el volumen de la operación',
 		],
-		logoSrc: '/logos/casos/sanylan.png',
-		logoAlt: 'Logo Grupo Sanylan',
 	},
 	{
-		id: 'anzu',
-		client: 'ANZU',
-		region: 'España',
+		id: 'distribucion',
+		client: 'Proveedor de insumos',
+		region: 'Europa',
 		industry: 'Distribución',
 		title: 'Portal B2B para clientes y pedidos de insumos',
 		description:
-			'ANZU, como proveedor, necesitaba que sus clientes pidieran insumos sin fricción. Creamos una plataforma donde cada tienda gestiona pedidos de forma clara, rápida y trazable.',
+			'Un proveedor de insumos necesitaba que sus clientes pidieran insumos sin fricción. Creamos una plataforma donde cada tienda gestiona pedidos de forma clara, rápida y trazable.',
 		highlights: [
 			'Portal para que cada cliente administre su relación comercial',
 			'Solicitud de insumos centralizada por tienda o punto de venta',
 			'Operación más eficiente para el proveedor y sus clientes',
 		],
-		logoSrc: '/logos/casos/anzu.png',
-		logoAlt: 'Logo ANZU',
-		website: 'https://anzuht.online/',
 	},
 ];

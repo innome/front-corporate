@@ -14,41 +14,72 @@ El sitio nunca habla directo con Brevo desde el navegador. Envía los datos a la
 
 Cada contacto llega con estos atributos: `FIRSTNAME`, `EMPRESA` (solo desde contacto), `ORIGEN` ("Suscripción web" o "Formulario de contacto") y `PAGINA` (la URL desde la que se suscribió).
 
-## 2. Configuración en Brevo (una sola vez)
+## 2. Configuración en Brevo
 
-1. **Crear la cuenta** en brevo.com con el correo de la empresa.
-2. **Autenticar el dominio** niyval.com: *Configuración → Remitentes, dominios e IP dedicadas → Dominios → Agregar dominio*. Brevo te da registros DNS (Brevo code, DKIM y DMARC); agrégalos en el proveedor del DNS de niyval.com. Sin esto los correos caen en spam.
-3. **Crear el remitente** `ninovalera@niyval.com` (o el que prefieran, siempre del dominio niyval.com).
-4. **Crear los atributos de contacto** en *Contactos → Configuración → Atributos de contacto*, tipo texto: `EMPRESA`, `ORIGEN`, `PAGINA`. (`FIRSTNAME` ya existe.)
-5. **Crear las listas** en *Contactos → Listas*:
-   - `Leads web`
-   - `Contacto web`
-   Anota el ID numérico de cada una (aparece en la columna ID).
-6. **Crear la plantilla de confirmación** (doble opt-in) en *Campañas → Plantillas → Nueva plantilla*, marcándola como plantilla de doble opt-in. Usa el texto de la sección 4.1. Anota su ID.
-7. **Crear las automatizaciones** en *Automatizaciones*:
-   - "Bienvenida leads web": disparador *El contacto se agrega a la lista* `Leads web` → correos de la sección 4.2.
-   - "Seguimiento contacto web": disparador *El contacto se agrega a la lista* `Contacto web` → correos de la sección 4.3. Agrega como condición de salida que el contacto responda o que lo marques con el atributo/etiqueta "Llamada agendada".
-8. **Crear la clave de API** en *Configuración → SMTP y API → Claves de API → Generar una nueva clave*. No la compartas por chat ni la subas al repositorio.
+Estado al 16/12/2026: todo configurado, automatizaciones incluidas.
+
+1. **Cuenta**: "Niño & Valera SAS", con el usuario `info@niyval.com`. Falta verificar el teléfono antes de enviar la primera campaña (aviso en el inicio de Brevo).
+2. **Dominio niyval.com autenticado** (*Configuración → Remitentes, dominio, IP → Dominios*, método manual). Registros en el DNS de GoDaddy:
+
+   | Tipo | Nombre | Valor |
+   |---|---|---|
+   | TXT | `@` | `brevo-code:…` (código de verificación de Brevo) |
+   | CNAME | `brevo1._domainkey` | `b1.niyval-com.dkim.brevo.com` |
+   | CNAME | `brevo2._domainkey` | `b2.niyval-com.dkim.brevo.com` |
+   | TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com` |
+
+   Solo puede existir un registro `_dmarc`: si cambias la política, edita ese registro en vez de crear otro. El MX y el SPF de Google Workspace no se tocaron.
+3. **Remitente**: `info@niyval.com` (verificado). Las respuestas también llegan a `info@niyval.com`.
+4. **Atributos de contacto** (tipo texto): `FIRSTNAME`, `EMPRESA`, `ORIGEN`, `PAGINA`. La cuenta está en español y su atributo de nombre por defecto es `NOMBRE`; se creó `FIRSTNAME` aparte porque es el que usan la función y los correos.
+5. **Listas** (carpeta "Tu primera carpeta"):
+   - `Leads web`: ID **3**
+   - `Contacto web`: ID **4**
+6. **Plantilla de confirmación** "Confirmación doble opt-in (guía)": ID **1**, activa, etiqueta `optin`, HTML con el botón enlazado a `{{ doubleoptin }}` y el texto de la sección 4.1.
+7. **Plantillas de correo** (*Marketing → Plantillas*), todas activas, remitente "José de NIYVAL" `<info@niyval.com>` y respuestas a `info@niyval.com`:
+
+   | ID | Nombre | Sección |
+   |---|---|---|
+   | 2 | Bienvenida 1 · Guía (inmediato) | 4.2, correo 1 |
+   | 3 | Bienvenida 2 · Caso nómina (día 3) | 4.2, correo 2 |
+   | 4 | Bienvenida 3 · 3 procesos (día 7) | 4.2, correo 3 |
+   | 5 | Bienvenida 4 · Llamada (día 14) | 4.2, correo 4 |
+   | 6 | Contacto 1 · Recibimos tu mensaje (inmediato) | 4.3, correo 1 |
+   | 7 | Contacto 2 · Casos (día 2) | 4.3, correo 2 |
+   | 8 | Contacto 3 · 3 procesos (día 5) | 4.3, correo 3 |
+   | 9 | Contacto 4 · Seguimos (día 10) | 4.3, correo 4 |
+
+   Las automatizaciones enlazan estas plantillas (no copias): si editas una plantilla, el cambio aplica en la automatización.
+8. **Automatizaciones** (*Automatizaciones → Escenarios*), ambas activas y sin reingreso:
+   - "Bienvenida leads web" (#1): disparador *Contacto añadido a una lista* `Leads web` → plantilla 2 → esperar 3 días → 3 → esperar 4 días → 4 → esperar 7 días → 5.
+   - "Seguimiento contacto web" (#2): disparador *Contacto añadido a una lista* `Contacto web` → plantilla 6 → esperar 2 días → 7 → esperar 3 días → 8 → esperar 5 días → 9.
+
+   Solo entran los contactos agregados a la lista después de activar la automatización.
+
+   Pendiente: el seguimiento no tiene condición de salida, así que el correo 4 sale aunque el contacto ya haya respondido o agendado (Brevo no ve las respuestas que llegan a la bandeja). Opción: crear una lista "Llamada agendada" y, en *Configuración → Condiciones de salida* de la automatización #2, sacar al contacto cuando entre a esa lista; luego mover ahí a quien agende.
+9. **Clave de API** creada en *Configuración → SMTP y API → Claves de API*. Vive solo en Vercel como variable Secret; no la compartas por chat ni la subas al repositorio. Si se filtra, bórrala en Brevo y genera otra.
+10. **IP autorizadas desactivado para claves API** (*Configuración → Seguridad → IP autorizadas*). Vercel llama desde IP que cambian, y con el bloqueo activo Brevo responde `401 unauthorised IP address`. La contrapartida es que la clave funciona desde cualquier IP, por eso hay que cuidarla.
 
 ## 3. Configuración en Vercel
 
-En el proyecto `front-corporate` → *Settings → Environment Variables*, para **Production** y **Preview**:
+En el proyecto `front-corporate` → *Settings → Environment Variables*, entorno **Production**:
 
 | Variable | Valor |
 |---|---|
-| `BREVO_API_KEY` | La clave de API de Brevo |
-| `BREVO_LIST_LEADS_ID` | ID de la lista "Leads web" |
-| `BREVO_LIST_CONTACT_ID` | ID de la lista "Contacto web" |
-| `BREVO_DOI_TEMPLATE_ID` | ID de la plantilla de confirmación |
-| `BREVO_DOI_REDIRECT_URL` | Opcional. Por defecto `https://www.niyval.com/suscripcion-confirmada` |
+| `BREVO_API_KEY` | La clave de API de Brevo (tipo Secret) |
+| `BREVO_LIST_LEADS_ID` | `3` |
+| `BREVO_LIST_CONTACT_ID` | `4` |
+| `BREVO_DOI_TEMPLATE_ID` | `1` |
+| `BREVO_DOI_REDIRECT_URL` | Opcional, sin definir. Por defecto `https://www.niyval.com/suscripcion-confirmada` |
 
-Después de guardar las variables, haz *Redeploy* del último despliegue para que la función las lea.
+Si cambias una variable, haz *Redeploy* del último despliegue para que la función la lea. Para probar en despliegues Preview, agrega las mismas variables también a Preview.
 
-Mientras falten estas variables, el formulario de la guía muestra "No pudimos registrar tu correo" y el formulario de contacto sigue funcionando normal por FormSubmit.
+Si falla la suscripción, el formulario muestra "No pudimos registrar tu correo" y el motivo exacto queda en *Logs* de Vercel con el prefijo `[subscribe]`. El formulario de contacto sigue funcionando por FormSubmit aunque falle Brevo.
 
 ## 4. Borradores de los correos
 
-Tono: tú, directo, centrado en el problema del cliente. Remitente: "José de NIYVAL" o "Equipo NIYVAL". Firma sugerida al final de cada correo:
+Los casos se cuentan sin nombrar al cliente, sus sistemas ni sus bancos.
+
+Tono: tú, directo, centrado en el problema del cliente. Remitente: `info@niyval.com`, con nombre "José de NIYVAL" (la plantilla de confirmación usa "NIYVAL"). Firma sugerida al final de cada correo:
 
 > José Niño
 > NIYVAL · Software a la medida
@@ -77,21 +108,21 @@ Tono: tú, directo, centrado en el problema del cliente. Remitente: "José de NI
 >
 > Aquí tienes la guía. Te toma 5 minutos: recorre las 10 señales y marca las que pasan en tu empresa.
 >
-> **[Descargar la guía]**
+> Las 10 señales y la puntuación de la sección 5 van dentro del propio correo (no hay PDF todavía).
 >
 > Un consejo: si marcas 3 o más, empieza por la que más horas le quita a tu equipo cada semana. Ahí suele estar el ahorro más rápido.
 >
 > Si quieres, respóndeme este correo con la señal que más te duele y te digo cómo la resolveríamos.
 
 **Correo 2 — día 3**
-**Asunto:** Cómo TCL dejó de copiar datos a mano
+**Asunto:** Cómo una empresa colombiana dejó de copiar datos a mano
 **Preencabezado:** Un caso real de nómina e integración.
 
 > Hola,
 >
-> Una de las señales más comunes de la guía es «datos que se copian a mano entre sistemas». Es exactamente lo que vivía TCL con su nómina y su facturación.
+> Una de las señales más comunes de la guía es «datos que se copian a mano entre sistemas». Es exactamente lo que vivía una empresa colombiana con su nómina y su facturación.
 >
-> Integramos SIIGO con ARK y construimos un traductor que carga la nómina de forma masiva en Citibank y otros bancos. El equipo dejó de hacer a mano tareas repetitivas que antes dependían de hojas de cálculo.
+> Integramos su sistema contable con sus otras herramientas y construimos un traductor que carga la nómina de forma masiva en los bancos. El equipo dejó de hacer a mano tareas repetitivas que antes dependían de hojas de cálculo.
 >
 > **[Ver el caso completo]** → https://www.niyval.com/casos
 >

@@ -1,6 +1,5 @@
 import { useScrollAnimation } from '@hooks/useScrollAnimationOptions';
 import { caseStudies } from '@data/company-content';
-import { CaseLogo } from '@components/cases/CaseLogo';
 import '@styles/cases/cases-section.scss';
 
 export const CasesSection = ({ showHeader = true }: { showHeader?: boolean }) => {
@@ -37,21 +36,12 @@ export const CasesSection = ({ showHeader = true }: { showHeader?: boolean }) =>
 				{caseStudies.map((caseItem) => (
 					<article key={caseItem.id} className="cases-section__card cases-fade">
 						<div className="cases-section__card-top">
-							<CaseLogo src={caseItem.logoSrc} alt={caseItem.logoAlt} client={caseItem.client} />
 							<div className="cases-section__meta">
 								<span className="cases-section__chip">{caseItem.region}</span>
 								<span className="cases-section__chip cases-section__chip--muted">{caseItem.industry}</span>
 							</div>
 						</div>
-						<h3 className="cases-section__client">
-							{caseItem.website ? (
-								<a href={caseItem.website} target="_blank" rel="noopener noreferrer">
-									{caseItem.client}
-								</a>
-							) : (
-								caseItem.client
-							)}
-						</h3>
+						<h3 className="cases-section__client">{caseItem.client}</h3>
 						<p className="cases-section__card-title">{caseItem.title}</p>
 						<p className="cases-section__card-desc">{caseItem.description}</p>
 						<ul className="cases-section__highlights">
@@ -59,16 +49,6 @@ export const CasesSection = ({ showHeader = true }: { showHeader?: boolean }) =>
 								<li key={highlight}>{highlight}</li>
 							))}
 						</ul>
-						{caseItem.website && (
-							<a
-								href={caseItem.website}
-								className="cases-section__link"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								Visitar sitio web
-							</a>
-						)}
 					</article>
 				))}
 			</div>
