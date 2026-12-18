@@ -1,10 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import InfoData from '@database/info';
+import { useState, type FormEvent } from 'react';
+import { ContactError } from '@components/contact/ContactError';
+import { sendContact } from '@components/contact/sendContact';
 import '@styles/contact/contact-form.scss';
 import '@styles/personalize/personalize.scss';
-
-const CONTACT_EMAIL = InfoData.contactRed.email;
-const FORM_ACTION = `https://formsubmit.co/${CONTACT_EMAIL}`;
 
 const teamSizes = ['1 a 10', '11 a 50', '51 a 200', 'Más de 200'];
 
@@ -19,18 +17,8 @@ const interests = [
 /** Cuestionario opcional previo a la consultoría: solo nombre y correo son obligatorios. */
 export const PersonalizeForm = () => {
 	const [selected, setSelected] = useState<string[]>([]);
-	const [company, setCompany] = useState('');
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [nextUrl, setNextUrl] = useState('');
-
-	useEffect(() => {
-		setNextUrl(`${window.location.origin}/personalize/thanks`);
-
-		// Al volver con "atrás" el navegador puede restaurar la página con el botón bloqueado.
-		const restore = () => setIsSubmitting(false);
-		window.addEventListener('pageshow', restore);
-		return () => window.removeEventListener('pageshow', restore);
-	}, []);
+	const [error, setError] = useState('');
 
 	const toggleInterest = (interest: string) => {
 		setSelected((current) =>
@@ -38,21 +26,35 @@ export const PersonalizeForm = () => {
 		);
 	};
 
-	const handleSubmit = (_event: FormEvent<HTMLFormElement>) => setIsSubmitting(true);
+	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		const data = new FormData(event.currentTarget);
+		const field = (name: string) => String(data.get(name) ?? '');
+
+		setIsSubmitting(true);
+		setError('');
+		try {
+			await sendContact({
+				form: 'personalize',
+				name: field('name'),
+				email: field('email'),
+				company: field('company'),
+				message: field('message'),
+				interests: selected,
+				teamSize: field('teamSize'),
+				systems: field('systems'),
+				website: field('website'),
+			});
+			window.location.assign('/personalize/thanks');
+		} catch (cause) {
+			setError((cause as Error).message);
+		}
+		setIsSubmitting(false);
+	};
 
 	return (
-		<form className="contact-form personalize-form" action={FORM_ACTION} method="POST" onSubmit={handleSubmit}>
-			<input type="hidden" name="_next" value={nextUrl} />
-			<input type="hidden" name="_captcha" value="false" />
-			<input type="hidden" name="_template" value="table" />
-			<input
-				type="hidden"
-				name="_subject"
-				value={`Consultoría personalizada${company.trim() ? ` — ${company.trim()}` : ''}`}
-			/>
-			<input type="text" name="_honey" className="contact-form__honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-			{/* FormSubmit recibe las opciones marcadas en un solo campo. */}
-			<input type="hidden" name="Qué quiere revisar" value={selected.join(', ')} />
+		<form className="contact-form personalize-form" onSubmit={handleSubmit}>
+			<input type="text" name="website" className="contact-form__honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
 			<fieldset className="personalize-form__group">
 				<legend>¿Qué te gustaría revisar?</legend>
@@ -76,7 +78,7 @@ export const PersonalizeForm = () => {
 				<div className="personalize-form__options">
 					{teamSizes.map((size) => (
 						<label key={size} className="personalize-form__option">
-							<input type="radio" name="Empleados" value={size} />
+							<input type="radio" name="teamSize" value={size} />
 							<span>{size}</span>
 						</label>
 					))}
@@ -89,7 +91,7 @@ export const PersonalizeForm = () => {
 					<input
 						id="personalize-systems"
 						type="text"
-						name="ERP, CRM y otros sistemas"
+						name="systems"
 						placeholder="Escribe los nombres, o «ninguno»"
 						autoComplete="off"
 					/>
@@ -98,7 +100,7 @@ export const PersonalizeForm = () => {
 					<label htmlFor="personalize-case">Cuéntanos tu caso</label>
 					<textarea
 						id="personalize-case"
-						name="Caso"
+						name="message"
 						rows={4}
 						placeholder="¿Qué proceso les quita más tiempo hoy?"
 					/>
@@ -124,8 +126,6 @@ export const PersonalizeForm = () => {
 						id="personalize-company"
 						type="text"
 						name="company"
-						value={company}
-						onChange={(event) => setCompany(event.target.value)}
 						autoComplete="organization"
 						placeholder="Nombre de tu empresa"
 					/>
@@ -133,7 +133,8 @@ export const PersonalizeForm = () => {
 			</div>
 
 			<p className="contact-form__note">Usamos estos datos solo para preparar la consultoría.</p>
-			<button type="submit" className="contact-form__submit" disabled={isSubmitting || !nextUrl}>
+			{error && <ContactError message={error} />}
+			<button type="submit" className="contact-form__submit" disabled={isSubmitting}>
 				{isSubmitting ? 'Enviando...' : 'Enviar y elegir hora'}
 			</button>
 		</form>
