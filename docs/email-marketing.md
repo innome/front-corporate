@@ -8,9 +8,10 @@ Este documento explica cómo está conectado el sitio con Brevo, qué hay que co
 |---|---|---|---|
 | Guía gratuita | Bloque "Guía gratuita" en la home y en cada página de solución o capacidad | Leads web | Brevo envía un correo de confirmación (doble opt-in). Al confirmar, la persona entra a la lista y recibe la secuencia de bienvenida con la guía. |
 | Newsletter | Campo "Ideas para reducir costos operativos" en el footer de todas las páginas | Leads web | Igual que la guía: confirmación y luego secuencia de bienvenida. |
-| Seguimiento de contacto | Formulario de `/contacto` | Contacto web | El formulario te sigue llegando por correo (FormSubmit) y, en paralelo, el contacto entra a la lista y arranca la secuencia de seguimiento. |
+| Seguimiento de contacto | Formulario de `/contacto` | Contacto web | El mensaje llega a `ninovalera@niyval.com` por Brevo (`api/contact.ts`). Después, el contacto entra a la lista y arranca la secuencia de seguimiento. |
+| Consultoría personalizada | Formulario de `/personalize`, enlazado desde los correos de presentación | Ninguna | Las respuestas llegan a `ninovalera@niyval.com` por Brevo y la persona pasa a elegir día y hora. No se agrega a ninguna lista porque no ha pedido recibir campañas. |
 
-El sitio nunca habla directo con Brevo desde el navegador. Envía los datos a la función de Vercel `api/subscribe.ts`, que es la única que conoce la clave de Brevo.
+El sitio nunca habla directo con Brevo desde el navegador. Envía los datos a dos funciones de Vercel, `api/subscribe.ts` (listas) y `api/contact.ts` (mensajes de los formularios), las únicas que conocen la clave de Brevo.
 
 Cada contacto llega con estos atributos: `FIRSTNAME`, `EMPRESA` (solo desde contacto), `ORIGEN` ("Suscripción web" o "Formulario de contacto") y `PAGINA` (la URL desde la que se suscribió).
 
@@ -70,10 +71,12 @@ En el proyecto `front-corporate` → *Settings → Environment Variables*, entor
 | `BREVO_LIST_CONTACT_ID` | `4` |
 | `BREVO_DOI_TEMPLATE_ID` | `1` |
 | `BREVO_DOI_REDIRECT_URL` | Opcional, sin definir. Por defecto `https://www.niyval.com/suscripcion-confirmada` |
+| `CONTACT_TO_EMAIL` | Opcional, sin definir. Buzón que recibe los formularios. Por defecto `ninovalera@niyval.com` |
+| `CONTACT_FROM_EMAIL` | Opcional, sin definir. Remitente verificado en Brevo. Por defecto `info@niyval.com` |
 
 Si cambias una variable, haz *Redeploy* del último despliegue para que la función la lea. Para probar en despliegues Preview, agrega las mismas variables también a Preview.
 
-Si falla la suscripción, el formulario muestra "No pudimos registrar tu correo" y el motivo exacto queda en *Logs* de Vercel con el prefijo `[subscribe]`. El formulario de contacto sigue funcionando por FormSubmit aunque falle Brevo.
+Si falla la suscripción, el formulario muestra "No pudimos registrar tu correo" y el motivo exacto queda en *Logs* de Vercel con el prefijo `[subscribe]`. Los formularios de `/contacto` y `/personalize` envían con `api/contact.ts`, que usa la misma `BREVO_API_KEY`. Si Brevo falla, la persona ve un aviso, conserva lo que escribió y puede escribir directo al correo; el motivo queda en *Logs* con el prefijo `[contact]`. Estos envíos cuentan en el límite diario de correos del plan de Brevo.
 
 ## 4. Borradores de los correos
 

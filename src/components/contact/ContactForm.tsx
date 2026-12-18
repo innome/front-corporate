@@ -1,5 +1,7 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import InfoData from '@database/info';
+import { ContactError } from '@components/contact/ContactError';
+import { sendContact } from '@components/contact/sendContact';
 import { SUBSCRIBE_ENDPOINT } from '@components/marketing/SubscribeForm';
 import '@styles/contact/contact-form.scss';
 
@@ -18,69 +20,60 @@ const initialForm: ContactFormData = {
 };
 
 const CONTACT_EMAIL = InfoData.contactRed.email;
-const FORM_ACTION = `https://formsubmit.co/${CONTACT_EMAIL}`;
 
 export const ContactForm = () => {
 	const [formData, setFormData] = useState<ContactFormData>(initialForm);
-	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [nextUrl, setNextUrl] = useState('');
-
-	useEffect(() => {
-		setNextUrl(`${window.location.origin}/contacto?enviado=1`);
-	}, []);
+	const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+	const [error, setError] = useState('');
 
 	const handleChange = (field: keyof ContactFormData, value: string) => {
 		setFormData((current) => ({ ...current, [field]: value }));
 	};
 
-	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-		const form = event.currentTarget;
-		const subjectField = form.elements.namedItem('_subject') as HTMLInputElement | null;
+	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		const website = (event.currentTarget.elements.namedItem('website') as HTMLInputElement | null)?.value ?? '';
 
-		if (subjectField) {
-			subjectField.value = `Nuevo contacto web ${InfoData.brandName} — ${formData.name}`;
+		setStatus('loading');
+		setError('');
+		try {
+			await sendContact({ form: 'contact', ...formData, website });
+		} catch (cause) {
+			setStatus('idle');
+			setError((cause as Error).message);
+			return;
 		}
 
 		// Registra el contacto en Brevo para la secuencia de seguimiento.
-		// keepalive deja terminar la petición aunque el navegador ya esté
-		// enviando el formulario a FormSubmit; si falla, el correo llega igual.
-		const honey = (form.elements.namedItem('_honey') as HTMLInputElement | null)?.value ?? '';
-		try {
-			void fetch(SUBSCRIBE_ENDPOINT, {
-				method: 'POST',
-				headers: { 'content-type': 'application/json' },
-				keepalive: true,
-				body: JSON.stringify({
-					email: formData.email,
-					name: formData.name,
-					company: formData.company,
-					source: 'contact',
-					website: honey,
-					page: window.location.pathname,
-				}),
-			}).catch(() => undefined);
-		} catch {
-			// Nunca bloquear el envío del formulario por el registro en Brevo.
-		}
+		// El mensaje ya llegó: si esto falla, la persona no tiene que hacer nada.
+		void fetch(SUBSCRIBE_ENDPOINT, {
+			method: 'POST',
+			headers: { 'content-type': 'application/json' },
+			keepalive: true,
+			body: JSON.stringify({
+				email: formData.email,
+				name: formData.name,
+				company: formData.company,
+				source: 'contact',
+				website,
+				page: window.location.pathname,
+			}),
+		}).catch(() => undefined);
 
-		setIsSubmitting(true);
+		setStatus('success');
 	};
 
-	const isFormReady = nextUrl.length > 0;
+	if (status === 'success') {
+		return (
+			<p className="contact-form__success" role="status">
+				<strong>Recibimos tu mensaje.</strong> Te respondemos en menos de 24 horas hábiles a {formData.email}.
+			</p>
+		);
+	}
 
 	return (
-		<form
-			className="contact-form"
-			action={FORM_ACTION}
-			method="POST"
-			onSubmit={handleSubmit}
-			noValidate
-		>
-			<input type="hidden" name="_next" value={nextUrl} />
-			<input type="hidden" name="_captcha" value="false" />
-			<input type="hidden" name="_template" value="table" />
-			<input type="hidden" name="_subject" value={`Nuevo contacto web ${InfoData.brandName}`} />
-			<input type="text" name="_honey" className="contact-form__honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+		<form className="contact-form" onSubmit={handleSubmit}>
+			<input type="text" name="website" className="contact-form__honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
 			<div className="contact-form__grid">
 				<div className="contact-form__field">
@@ -139,8 +132,9 @@ export const ContactForm = () => {
 				enviaremos por correo información relacionada con tu consulta; puedes darte de baja en cualquier
 				momento.
 			</p>
-			<button type="submit" className="contact-form__submit" disabled={isSubmitting || !isFormReady}>
-				{isSubmitting ? 'Enviando...' : 'Enviar mensaje'}
+			{error && <ContactError message={error} />}
+			<button type="submit" className="contact-form__submit" disabled={status === 'loading'}>
+				{status === 'loading' ? 'Enviando...' : 'Enviar mensaje'}
 			</button>
 		</form>
 	);

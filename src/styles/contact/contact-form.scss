@@ -110,6 +110,31 @@
 		}
 	}
 
+	&__error {
+		margin-bottom: 1.6rem;
+		font-size: $font-body-md;
+		line-height: 1.6;
+		color: #f19a93;
+
+		a {
+			color: inherit;
+			text-decoration: underline;
+		}
+	}
+
+	&__success {
+		font-size: $font-body-md;
+		line-height: 1.6;
+		color: var(--color-subtitle);
+
+		strong {
+			display: block;
+			margin-bottom: 0.8rem;
+			font-size: $font-heading-sm;
+			color: var(--color-secondary);
+		}
+	}
+
 	&__honey {
 		position: absolute;
 		left: -9999px;
