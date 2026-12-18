@@ -131,7 +131,7 @@ export const homeQuickLinks = [
 	{ label: 'Soluciones', href: ROUTES.soluciones, description: 'Software a la medida, tercerización y automatización.' },
 	{ label: 'Capacidades', href: ROUTES.capacidades, description: 'Integraciones, cloud native, IA y más.' },
 	{ label: 'Productos', href: ROUTES.productos, description: 'Punch Booking, Toth Admin, Fang y Turpial.' },
-	{ label: 'Casos de éxito', href: ROUTES.casos, description: 'TCL, Montandor S.L.U., Grupo Sanylan y ANZU.' },
+	{ label: 'Casos de éxito', href: ROUTES.casos, description: 'Resultados en tecnología, retail, consultoría y distribución.' },
 	{ label: 'Nosotros', href: ROUTES.nosotros, description: 'Misión, visión y la gente detrás de NIYVAL.' },
 	{ label: 'Proceso', href: ROUTES.proceso, description: 'Cómo elegir la solución correcta, paso a paso.' },
 	{ label: 'Contacto', href: ROUTES.contacto, description: 'Cuéntanos tu proyecto. Te respondemos pronto.' },

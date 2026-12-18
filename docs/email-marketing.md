@@ -77,6 +77,8 @@ Si falla la suscripción, el formulario muestra "No pudimos registrar tu correo"
 
 ## 4. Borradores de los correos
 
+Los casos se cuentan sin nombrar al cliente, sus sistemas ni sus bancos.
+
 Tono: tú, directo, centrado en el problema del cliente. Remitente: `info@niyval.com`, con nombre "José de NIYVAL" (la plantilla de confirmación usa "NIYVAL"). Firma sugerida al final de cada correo:
 
 > José Niño
@@ -120,7 +122,7 @@ Tono: tú, directo, centrado en el problema del cliente. Remitente: `info@niyval
 >
 > Una de las señales más comunes de la guía es «datos que se copian a mano entre sistemas». Es exactamente lo que vivía una empresa colombiana con su nómina y su facturación.
 >
-> Integramos SIIGO con sus ERPs chinos y construimos un traductor que carga la nómina de forma masiva en Citibank y otros bancos. El equipo dejó de hacer a mano tareas repetitivas que antes dependían de hojas de cálculo.
+> Integramos su sistema contable con sus otras herramientas y construimos un traductor que carga la nómina de forma masiva en los bancos. El equipo dejó de hacer a mano tareas repetitivas que antes dependían de hojas de cálculo.
 >
 > **[Ver el caso completo]** → https://www.niyval.com/casos
 >
