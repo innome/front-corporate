@@ -72,37 +72,6 @@
 		margin-bottom: 1.6rem;
 	}
 
-	&__logo {
-		width: 11rem;
-		height: 6.4rem;
-		padding: 0.8rem 1.2rem;
-		border-radius: 1.4rem;
-		background: #ffffff;
-		box-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.18);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-shrink: 0;
-
-		img {
-			max-width: 100%;
-			max-height: 100%;
-			object-fit: contain;
-		}
-
-		&--fallback {
-			width: 4.8rem;
-			height: 4.8rem;
-			border-radius: 1.2rem;
-			background: var(--color-acrylicInvert);
-			color: var(--color-secondary);
-			font-size: $font-body-md;
-			font-weight: 700;
-			align-items: center;
-			justify-content: center;
-		}
-	}
-
 	&__meta {
 		display: flex;
 		flex-wrap: wrap;
@@ -131,16 +100,6 @@
 		font-size: $font-heading-sm;
 		font-weight: 700;
 		margin-bottom: 0.4rem;
-
-		a {
-			color: inherit;
-			text-decoration: none;
-
-			&:hover {
-				color: var(--color-secondary);
-				text-decoration: underline;
-			}
-		}
 	}
 
 	&__card-title {
@@ -190,24 +149,6 @@
 				align-items: center;
 				justify-content: center;
 			}
-		}
-	}
-
-	&__link {
-		margin-top: auto;
-		align-self: flex-start;
-		font-size: $font-body-sm;
-		font-weight: 600;
-		color: var(--color-secondary);
-
-		&::after {
-			content: ' ↗';
-			display: inline-block;
-			transition: transform 0.2s ease;
-		}
-
-		&:hover::after {
-			transform: translate(2px, -2px);
 		}
 	}
 }

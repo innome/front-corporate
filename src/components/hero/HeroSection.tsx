@@ -120,7 +120,7 @@ export const HeroSection = () => {
 					<ul className="hero__wordmarks">
 						{caseStudies.map((caseItem) => (
 							<li key={caseItem.id}>
-								<a href={`${ROUTES.casos}#${caseItem.id}`} className={`hero__wordmark hero__wordmark--${caseItem.id}`}>
+								<a href={`${ROUTES.casos}#${caseItem.id}`} className="hero__wordmark">
 									{caseItem.client}
 								</a>
 							</li>
