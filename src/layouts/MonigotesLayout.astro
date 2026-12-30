@@ -1,0 +1,133 @@
+---
+// Páginas del canal "Monigotes de Cine". Son ajenas a la marca NIYVAL: sin menú, sin datos
+// estructurados de la empresa y ocultas para los buscadores.
+import { absoluteUrl } from '../seo/site';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+const enlaces = [
+	{ href: '/monigotes', texto: 'Inicio' },
+	{ href: '/monigotes/terminos', texto: 'Términos' },
+	{ href: '/monigotes/privacidad', texto: 'Privacidad' },
+];
+const actual = Astro.url.pathname.replace(/\/+$/, '');
+---
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="robots" content="noindex, follow" />
+		<link rel="canonical" href={absoluteUrl(Astro.url.pathname)} />
+		<link rel="icon" type="image/png" href="/monigotes/perfil.png" />
+	</head>
+	<body>
+		<header>
+			<a class="marca" href="/monigotes">
+				<img src="/monigotes/perfil.png" alt="" width="44" height="44" />
+				Monigotes de Cine
+			</a>
+			<nav aria-label="Páginas del canal">
+				{enlaces.map(({ href, texto }) => (
+					<a href={href} aria-current={actual === href ? 'page' : undefined}>{texto}</a>
+				))}
+			</nav>
+		</header>
+		<main><slot /></main>
+		<footer>Contacto: <a href="mailto:monigotesdecine@gmail.com">monigotesdecine@gmail.com</a></footer>
+	</body>
+</html>
+
+<style is:global>
+	* {
+		box-sizing: border-box;
+	}
+
+	body {
+		margin: 0;
+		background: #fff9ef;
+		color: #26232b;
+		font: 400 1.0625rem/1.65 system-ui, sans-serif;
+	}
+
+	header,
+	main,
+	footer {
+		max-width: 44rem;
+		margin: 0 auto;
+		padding: 1.25rem;
+	}
+
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 1.5rem;
+	}
+
+	nav {
+		display: flex;
+		gap: 1.25rem;
+	}
+
+	h1,
+	h2 {
+		line-height: 1.2;
+		text-wrap: balance;
+	}
+
+	h1 {
+		margin: 1rem 0;
+		font-size: 2.25rem;
+	}
+
+	h2 {
+		margin: 2rem 0 0.5rem;
+		font-size: 1.25rem;
+	}
+
+	a {
+		color: #a8241f;
+	}
+
+	a[aria-current='page'] {
+		color: inherit;
+		font-weight: 700;
+	}
+
+	.marca {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		color: inherit;
+		font-weight: 800;
+		text-decoration: none;
+	}
+
+	.marca img {
+		border-radius: 50%;
+	}
+
+	.portada {
+		display: block;
+		width: min(100%, 20rem);
+		height: auto;
+		margin: 1.5rem 0;
+		border-radius: 1.5rem;
+	}
+
+	li {
+		margin: 0.5rem 0;
+	}
+
+	footer {
+		margin-top: 2rem;
+	}
+</style>
